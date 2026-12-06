@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { services } from "./data/services";
 import { caseStudies } from "./data/work";
 import { getMedia } from "./lib/media";
-import { absoluteUrl, localePath } from "./lib/site";
+import { absoluteUrl, contentUpdated, localePath } from "./lib/site";
 
 export const dynamic = "force-static";
 
@@ -11,6 +11,7 @@ function pair(path: string, extra: Partial<MetadataRoute.Sitemap[number]> = {}):
   return (["en", "es"] as const).map((locale) => ({
     url: absoluteUrl(localePath(locale, path)),
     alternates: { languages },
+    lastModified: contentUpdated,
     ...extra,
   }));
 }

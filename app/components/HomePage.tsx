@@ -8,6 +8,7 @@ import { CanvasStage } from "./CanvasStage";
 import { CopyEmail } from "./CopyEmail";
 import { Footer } from "./Footer";
 import { GalleryShell, type LightboxItem } from "./GalleryShell";
+import { videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
 import { SiteHeader } from "./SiteHeader";
@@ -147,7 +148,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     const style = { "--nw": getMedia(item.src).nativeWidth } as React.CSSProperties;
     return item.slug ? (
       <Link key={item.key} className={className} style={style} prefetch={false} href={caseHref(item.slug)} aria-label={t.hero.cast[item.key]} data-tip={t.hero.cast[item.key]}>
-        <PixelArt src={item.src} alt="" eager />
+        <PixelArt src={item.src} alt={`${t.hero.cast[item.key]} — ${t.byline}`} eager />
       </Link>
     ) : (
       <span key={item.key} className={className} style={style} aria-hidden="true">
@@ -162,6 +163,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@graph": [
+            ...reels.map((study) => (study ? videoJsonLd(study, locale) : undefined)).filter(Boolean),
+            {
           "@type": "CollectionPage",
           "@id": `${absoluteUrl(localePath(locale, "/"))}#work`,
           name: `${artistName} — ${t.gallery.title}`,
@@ -184,6 +188,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               },
             })),
           },
+            },
+          ],
         }}
       />
 
@@ -194,7 +200,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {cast.slice(0, 2).map(runner)}
               <Link className="cast-logo" prefetch={false} href={localePath(locale, "/about")} aria-label={t.hero.cast.logo}>
                 <PixelArt src="/images/static/icon2.png" alt="" className="cast-logo-back" eager />
-                <PixelArt src="/images/static/ICON.png" alt="" className="cast-logo-front" priority />
+                <PixelArt src="/images/static/ICON.png" alt={`IMNOTAPAN — ${artistName}`} className="cast-logo-front" priority />
               </Link>
               {cast.slice(2).map(runner)}
             </div>

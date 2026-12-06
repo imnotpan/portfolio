@@ -6,6 +6,7 @@ import { copy } from "../lib/copy";
 import { getMedia } from "../lib/media";
 import { absoluteUrl, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
 import { Footer } from "./Footer";
+import { serviceJsonLd, videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
 import { SiteHeader } from "./SiteHeader";
@@ -42,6 +43,8 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
         data={{
           "@context": "https://schema.org",
           "@graph": [
+            serviceJsonLd(service.slug, locale),
+            ...studies.map((study) => videoJsonLd(study, locale)).filter(Boolean),
             {
               "@type": "CollectionPage",
               "@id": `${url}#page`,
@@ -49,7 +52,8 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
               name: service.name[locale],
               description: service.description[locale],
               inLanguage: locale,
-              about: { "@id": personJsonLd["@id"] },
+              about: { "@id": `${url}#service` },
+              author: { "@id": personJsonLd["@id"] },
               mainEntity: {
                 "@type": "ItemList",
                 itemListElement: studies.map((study, index) => ({
@@ -67,7 +71,6 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                 { "@type": "ListItem", position: 2, name: service.name[locale], item: url },
               ],
             },
-            personJsonLd,
           ],
         }}
       />
@@ -154,10 +157,10 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
             {studies.map((study) => (
               <Link key={study.slug} className="more-card" href={localePath(locale, `/work/${study.slug}`)}>
                 {study.cover ? (
-                  <PixelArt src={study.cover} alt="" variant="thumb" />
+                  <PixelArt src={study.cover} alt={`${study.title} — ${t.byline}`} variant="thumb" />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={youtubeImage(study.youtubeId as string).thumb} alt="" width={640} height={360} loading="lazy" />
+                  <img src={youtubeImage(study.youtubeId as string).thumb} alt={`${study.title} — ${t.byline}`} width={640} height={360} loading="lazy" />
                 )}
                 <span>
                   <strong>{study.title}</strong>

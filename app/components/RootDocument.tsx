@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { artistName, personJsonLd, siteName, siteUrl, type Locale } from "../lib/site";
+import { professionalServiceJsonLd, studioId } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import "../globals.css";
 
@@ -47,13 +48,20 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": `${siteUrl}/#website`,
-            name: siteName,
-            alternateName: `${artistName} — Pixel Artist & Animator`,
-            url: siteUrl,
-            inLanguage: ["en", "es"],
-            publisher: personJsonLd,
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${siteUrl}/#website`,
+                name: siteName,
+                alternateName: `${artistName} — Pixel Artist & Animator`,
+                url: siteUrl,
+                inLanguage: ["en", "es"],
+                publisher: { "@id": personJsonLd["@id"] },
+                about: { "@id": studioId },
+              },
+              personJsonLd,
+              professionalServiceJsonLd(locale),
+            ],
           }}
         />
         {children}

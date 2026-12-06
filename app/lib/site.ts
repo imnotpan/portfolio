@@ -6,6 +6,12 @@ export const siteUrl = "https://www.imnotapan.com";
 export const siteName = "IMNOTAPAN";
 export const artistName = "Kevin Medina";
 export const contactEmail = "contact@imnotapan.com";
+/**
+ * Date the page content last changed, written to the sitemap as <lastmod>.
+ * Bump it by hand whenever copy, artwork or structured data change: search
+ * engines stop trusting lastmod that moves on every deploy.
+ */
+export const contentUpdated = "2026-12-06";
 export const defaultOgImage = "/og-image.png";
 export const itchProfileUrl = "https://imnotapan.itch.io";
 export const youtubeChannelUrl = "https://www.youtube.com/@imnotapan";
@@ -89,7 +95,12 @@ export const personJsonLd = {
   name: artistName,
   alternateName: siteName,
   jobTitle: "Pixel Artist & Animator",
+  description:
+    "Kevin Medina (IMNOTAPAN) is a freelance pixel artist and animator from Chile. He makes sprites, tilesets and environments for indie games on Steam such as Hayaku! Island of Darkness and Rock Bottom, and animated pixel art music videos such as Minina by Carre & Spreen (26M+ views on YouTube).",
   url: siteUrl,
+  mainEntityOfPage: `${siteUrl}/about`,
+  nationality: { "@type": "Country", name: "Chile" },
+  knowsLanguage: ["es", "en"],
   image: `${siteUrl}/media/yo.webp`,
   email: `mailto:${contactEmail}`,
   address: { "@type": "PostalAddress", addressCountry: "CL" },
@@ -101,6 +112,8 @@ export const personJsonLd = {
     "Tileset design",
     "Game art",
     "Music video animation",
+    "Isometric pixel art",
+    "Aseprite",
   ],
   sameAs: socialProfiles,
 };

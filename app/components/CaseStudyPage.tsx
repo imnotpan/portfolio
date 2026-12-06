@@ -6,6 +6,7 @@ import { copy } from "../lib/copy";
 import { getMedia } from "../lib/media";
 import { absoluteUrl, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
 import { Footer } from "./Footer";
+import { videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
 import { SiteHeader } from "./SiteHeader";
@@ -75,18 +76,7 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
               ...(study.uploadDate ? { datePublished: study.uploadDate.slice(0, 10) } : {}),
               creator: { "@id": personJsonLd["@id"] },
               ...(study.client ? { sourceOrganization: { "@type": "Organization", name: study.client } } : {}),
-              ...(study.youtubeId
-                ? {
-                    video: {
-                      "@type": "VideoObject",
-                      name: study.title,
-                      description: study.summary[locale],
-                      thumbnailUrl: absoluteUrl(youtubeImage(study.youtubeId).src),
-                      embedUrl: `https://www.youtube.com/embed/${study.youtubeId}`,
-                      ...(study.uploadDate ? { uploadDate: study.uploadDate } : {}),
-                    },
-                  }
-                : {}),
+              ...(study.youtubeId ? { video: videoJsonLd(study, locale) } : {}),
             },
             {
               "@type": "BreadcrumbList",
@@ -96,7 +86,6 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
                 { "@type": "ListItem", position: service ? 3 : 2, name: study.title, item: url },
               ],
             },
-            personJsonLd,
           ],
         }}
       />
@@ -212,10 +201,10 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
             {[next, ...related].map((item, position) => (
               <Link key={item.slug} className="more-card" href={localePath(locale, `/work/${item.slug}`)}>
                 {item.cover ? (
-                  <PixelArt src={item.cover} alt="" variant="thumb" />
+                  <PixelArt src={item.cover} alt={`${item.title} — ${t.byline}`} variant="thumb" />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={youtubeImage(item.youtubeId as string).thumb} alt="" width={640} height={360} loading="lazy" />
+                  <img src={youtubeImage(item.youtubeId as string).thumb} alt={`${item.title} — ${t.byline}`} width={640} height={360} loading="lazy" />
                 )}
                 <span>
                   {position === 0 ? <em>{t.caseStudy.next} →</em> : null}
