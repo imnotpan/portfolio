@@ -51,5 +51,9 @@
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
   },
+  "mimeTypes": {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm"
+  },
   "trailingSlash": "never"
 }
