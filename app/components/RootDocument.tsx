@@ -52,7 +52,8 @@ export const rootViewport: Viewport = {
 
 export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale} className={`${sans.variable} ${pixel.variable} ${display.variable}`}>
+    // The attribute tells Next to jump, not glide, to the top of a new page: gliding, it ended at the footer.
+    <html lang={locale} className={`${sans.variable} ${pixel.variable} ${display.variable}`} data-scroll-behavior="smooth">
       <body>
         <JsonLd
           data={{

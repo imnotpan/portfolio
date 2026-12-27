@@ -34,6 +34,9 @@ export const [ENTER, LEAVE] = [760, 300];
 /** How much of the picture is missing while it comes in: less and less, and one last tug when it looked done. */
 export const missing = (t: number) => (t < 0.6 ? (1 - t / 0.6) ** 1.3 : t > 0.76 && t < 0.86 ? 0.14 : 0);
 
+/** What they do when nobody asks for anything. */
+const calm = (anims: string[]) => (anims.includes("idle") ? "idle" : anims[0]);
+
 type Actor = { id: Hero; sheet: HTMLImageElement; anims: string[]; anim: string; step: number; left: number; laps: number };
 
 /**
@@ -74,7 +77,7 @@ export class Scene {
   private rest = 0;
   private ticket = 0;
 
-  /** With reduced motion nothing travels and nobody moves on their own. */
+  /** With reduced motion nothing travels and nothing changes on its own: they breathe, do what somebody asks for and go back to breathing. */
   constructor(
     private canvas: HTMLCanvasElement,
     private tell: (cast: Cast) => void,
@@ -111,7 +114,7 @@ export class Scene {
     });
     this.rest = byHand ? -1 : 0;
     this.body = 0;
-    this.act(this.still && anims.includes("idle") ? "idle" : anims[0]);
+    this.act(this.still ? calm(anims) : anims[0]);
   }
 
   /** The cartridge is out: there is nobody. */
@@ -190,8 +193,7 @@ export class Scene {
     const actor = this.actor;
     if (!actor) return;
     this.body = this.still ? 1 : Math.min(1, this.body + dt / ENTER);
-    // With reduced motion they only move when somebody asks for it, and once.
-    if ((this.still && this.rest >= 0) || this.body < 0.4) return;
+    if (this.body < 0.4) return;
     actor.left -= dt;
     while (actor.left <= 0) {
       const frames = MOVES[actor.id].anims[actor.anim];
@@ -206,10 +208,7 @@ export class Scene {
   /** After each animation comes the next one; after the last, the next cartridge, unless somebody chose this one. */
   private onward() {
     const actor = this.actor!;
-    if (this.still) {
-      this.rest = 0;
-      return;
-    }
+    if (this.still) return this.act(calm(actor.anims));
     const next = actor.anims.indexOf(actor.anim) + 1;
     if (actor.anim === "die") this.body = 0;
     if (next < actor.anims.length) return this.act(actor.anims[next]);
@@ -241,7 +240,7 @@ export class Scene {
 
   /** The character with its shadow. */
   private figure({ id, sheet, anims, anim, step }: Actor, x: number, ground: number, lost: number) {
-    drawFigure(this.ctx, { id, sheet, idle: anims.includes("idle") ? "idle" : anims[0], anim, step }, x, ground, lost, this.time);
+    drawFigure(this.ctx, { id, sheet, idle: calm(anims), anim, step }, x, ground, lost, this.time);
   }
 }
 
