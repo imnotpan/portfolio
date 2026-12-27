@@ -9,12 +9,12 @@ import { homeCopy } from "../lib/homeCopy";
 import { videoJsonLd } from "../lib/schema";
 import { Backdrop } from "./Backdrop";
 import { BigText } from "./BigText";
-import { CopyEmail } from "./CopyEmail";
 import { Footer } from "./Footer";
 import { GalleryShell, type LightboxItem } from "./GalleryShell";
 import { JsonLd } from "./JsonLd";
 import { Night } from "./Night";
 import { PixelArt } from "./PixelArt";
+import { DiscordKey, InstagramKey, MailKey } from "./Reach";
 import { Room } from "./Room";
 import { SelectedWork } from "./SelectedWork";
 import { SiteHeader } from "./SiteHeader";
@@ -150,10 +150,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           <h1 id="intro-title"><BigText>{h.hero.title}</BigText></h1>
           <p className="cc"><span className="room-me">{h.hero.who} </span><span className="room-lead">{h.hero.lead}</span><span className="room-now"> {steam}</span></p>
           <div className="room-links">
-            <a className="key key-hot" href={mailto(t.contact.subject, t.contact.body)}>
+            <MailKey locale={locale} className="key key-hot" href={mailto(t.contact.subject, t.contact.body)}>
               <span className="mail-long">{contactEmail}</span>
               <span className="mail-short">{h.hero.contact}</span>
-            </a>
+            </MailKey>
             <VideoLink
               className="key"
               files={reels.map((id) => ({ id: `reel-${id}`, label: h.hero.reels[id], src: `/media/reel/imnotapan-${id}.mp4`, poster: `/media/reel/imnotapan-${id}.poster.webp` }))}
@@ -244,8 +244,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h2 id="contact-title"><BigText>{h.contact.title}</BigText></h2>
             <p className="cc">{h.contact.lead} {h.contact.formats}</p>
             <p className="night-keys">
-              <a className="key" href={mailto(t.contact.subject, t.contact.body)}>{contactEmail}</a>
-              <CopyEmail className="key key-quiet" label={t.contact.copy} copiedLabel={t.contact.copied} />
+              <MailKey locale={locale} className="key key-hot" href={mailto(t.contact.subject, t.contact.body)} />
+              <DiscordKey locale={locale} className="key" />
+              <InstagramKey className="key" />
             </p>
           </div>
         </section>

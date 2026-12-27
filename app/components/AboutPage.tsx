@@ -5,10 +5,10 @@ import { faq } from "../lib/faq";
 import { absoluteUrl, contactEmail, localePath, mailto, personJsonLd, socialLinks, steamHayakuUrl, steamRockBottomUrl, type Locale } from "../lib/site";
 import { Backdrop } from "./Backdrop";
 import { Career } from "./Career";
-import { CopyEmail } from "./CopyEmail";
 import { Footer } from "./Footer";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
+import { DiscordKey, InstagramKey, MailKey } from "./Reach";
 import { SiteHeader } from "./SiteHeader";
 
 const content = {
@@ -113,7 +113,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <h1 id="about-title">{c.title}</h1>
             <p className="about-lead">{c.lead}</p>
             <div className="button-row">
-              <a className="button button-primary" href={mailto(t.contact.subject, t.contact.body)}>{c.cta} ▶</a>
+              <MailKey locale={locale} className="button button-primary" href={mailto(t.contact.subject, t.contact.body)}>{c.cta} ▶</MailKey>
               <Link className="button button-ghost" href={`${localePath(locale, "/")}#work`}>{c.work}</Link>
             </div>
           </div>
@@ -168,10 +168,9 @@ export function AboutPage({ locale }: { locale: Locale }) {
               </div>
             </dl>
             <div className="card-actions">
-              <a className="button button-primary" href={mailto(t.contact.subject, t.contact.body)}>
-                {t.contact.send} ▶
-              </a>
-              <CopyEmail label={t.contact.copy} copiedLabel={t.contact.copied} />
+              <MailKey locale={locale} className="button button-primary" href={mailto(t.contact.subject, t.contact.body)}>{t.contact.send}</MailKey>
+              <DiscordKey locale={locale} className="button button-ghost" />
+              <InstagramKey className="button button-ghost" />
             </div>
             <p className="about-links">
               {socialLinks.map((link) => (

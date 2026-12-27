@@ -8,11 +8,12 @@ import worlds from "../data/worlds.json";
 import { copy } from "../lib/copy";
 import { homeCopy } from "../lib/homeCopy";
 import { serviceJsonLd } from "../lib/schema";
-import { absoluteUrl, contactEmail, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
+import { absoluteUrl, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
 import { Backdrop } from "./Backdrop";
 import { Footer } from "./Footer";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
+import { DiscordKey, MailKey } from "./Reach";
 import { Scenery } from "./Scenery";
 import { Shot } from "./Shot";
 import { SiteHeader } from "./SiteHeader";
@@ -200,9 +201,10 @@ export function ShowcasePage({ showcase, locale }: { showcase: Showcase; locale:
 
           <section className="case-cta" aria-labelledby="show-cta-title">
             <h2 id="show-cta-title">{w.cta}</h2>
-            <a className="button button-primary" href={mailto(`${t.contact.subject} (${showcase.name[locale]})`, t.contact.body)}>
-              {contactEmail}
-            </a>
+            <div className="button-row">
+              <MailKey locale={locale} className="button button-primary" href={mailto(`${t.contact.subject} (${showcase.name[locale]})`, t.contact.body)} />
+              <DiscordKey locale={locale} className="button button-ghost" />
+            </div>
           </section>
 
           <section className="case-more" aria-labelledby="projects-title">

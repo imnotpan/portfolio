@@ -6,6 +6,9 @@ export const siteUrl = "https://www.imnotapan.com";
 export const siteName = "IMNOTAPAN";
 export const artistName = "Kevin Medina";
 export const contactEmail = "contact@imnotapan.com";
+export const discordUser = "el__pan";
+/** Opens a chat with him, not his profile. */
+export const instagramChatUrl = "https://ig.me/m/imnotapan";
 /**
  * Date the page content last changed, written to the sitemap as <lastmod>.
  * Bump it by hand whenever copy, artwork or structured data change: search

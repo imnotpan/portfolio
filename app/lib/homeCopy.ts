@@ -50,7 +50,7 @@ export const homeCopy = {
     },
     contact: {
       title: "Write to me",
-      lead: "I’m open for freelance work. Tell me about the game, the song or the campaign. A couple of lines and a reference is enough to start.",
+      lead: "I’m open for freelance work. Tell me about the game, the song or the campaign. Two lines and a reference are enough to start.",
       formats: "You get sprite sheets ready for the engine, layered .aseprite files, or GIF and MP4 in the sizes you need.",
     },
   },
@@ -102,7 +102,7 @@ export const homeCopy = {
     },
     contact: {
       title: "Escríbeme",
-      lead: "Estoy tomando proyectos freelance. Cuéntame del juego, la canción o la campaña. Con un par de líneas y una referencia basta para partir.",
+      lead: "Estoy tomando proyectos freelance. Cuéntame del juego, la canción o la campaña. Con dos líneas y una referencia basta para partir.",
       formats: "Entrego sprite sheets listos para el motor, archivos .aseprite por capas, o GIF y MP4 en los tamaños que necesites.",
     },
   },

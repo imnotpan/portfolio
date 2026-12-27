@@ -789,6 +789,9 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(5 * var(--w)); font-size: calc(40 * var(--w)); }
 .night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(7 * var(--w)); margin: calc(9 * var(--w)) var(--w) 0; }
 
+/* The three of them in one row, wider than the text. */
+@media (min-width: 900px) { .night-keys { width: max-content; } }
+
 @media (max-width: 699px) {
   .night { height: 640px; }
   .night h2 { font-size: min(calc(30 * var(--w)), calc((100vw - 2 * var(--side)) / 6.3)); }

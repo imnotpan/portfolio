@@ -224,6 +224,12 @@ p {
 }
 
 /* Buttons */
+/* Two texts in one place: the button keeps its size when it says that something was copied. */
+.swap { display: grid; justify-items: center; }
+.swap > span { grid-area: 1 / 1; }
+.swap > [data-hidden] { visibility: hidden; }
+.low { letter-spacing: 0.125em; }
+
 .button-row {
   display: flex;
   flex-wrap: wrap;

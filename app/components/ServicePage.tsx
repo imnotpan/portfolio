@@ -12,6 +12,7 @@ import { Footer } from "./Footer";
 import { serviceJsonLd, videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
+import { DiscordKey, MailKey } from "./Reach";
 import { Shot } from "./Shot";
 import { SiteHeader } from "./SiteHeader";
 import { VideoFacade } from "./VideoFacade";
@@ -171,9 +172,10 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
 
         <section className="case-cta" aria-labelledby="service-cta-title">
           <h2 id="service-cta-title">{t.caseStudy.cta}</h2>
-          <a className="button button-primary" href={mailto(`${t.contact.subject} (${service.name[locale]})`, t.contact.body)}>
-            {t.hero.primary} →
-          </a>
+          <div className="button-row">
+            <MailKey locale={locale} className="button button-primary" href={mailto(`${t.contact.subject} (${service.name[locale]})`, t.contact.body)}>{t.hero.primary}</MailKey>
+            <DiscordKey locale={locale} className="button button-ghost" />
+          </div>
         </section>
 
         <section className="case-more" aria-labelledby="projects-title">

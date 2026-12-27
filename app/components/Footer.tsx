@@ -3,6 +3,7 @@ import { services } from "../data/services";
 import { showcases } from "../data/showcases";
 import { copy } from "../lib/copy";
 import { contactEmail, localePath, socialLinks, type Locale } from "../lib/site";
+import { DiscordName } from "./Reach";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -15,6 +16,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className="footer-brand">IMNOTAPAN</p>
           <p className="footer-note">Kevin Medina<br />{locale === "es" ? "Artista de pixel art y animador" : "Pixel artist & animator"} · {t.footer.location}</p>
           <a className="footer-mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <p className="footer-note">Discord: <DiscordName /></p>
         </div>
         <nav aria-label={locale === "es" ? "Secciones" : "Sections"} className="footer-links">
           <Link href={`${home}#work`}>{t.nav.work}</Link>

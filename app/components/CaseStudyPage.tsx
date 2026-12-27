@@ -10,6 +10,7 @@ import { Footer } from "./Footer";
 import { videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
+import { DiscordKey, MailKey } from "./Reach";
 import { SiteHeader } from "./SiteHeader";
 import { VideoFacade } from "./VideoFacade";
 
@@ -192,9 +193,10 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
 
         <section className="case-cta" aria-labelledby="case-cta-title">
           <h2 id="case-cta-title">{t.caseStudy.cta}</h2>
-          <a className="button button-primary" href={mailto(`${t.contact.subject} (${study.title})`)}>
-            {t.hero.primary} →
-          </a>
+          <div className="button-row">
+            <MailKey locale={locale} className="button button-primary" href={mailto(`${t.contact.subject} (${study.title})`)}>{t.hero.primary}</MailKey>
+            <DiscordKey locale={locale} className="button button-ghost" />
+          </div>
         </section>
 
         <section className="case-more" aria-labelledby="more-title">
