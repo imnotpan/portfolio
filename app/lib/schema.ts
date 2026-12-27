@@ -68,7 +68,6 @@ export function videoJsonLd(study: CaseStudy, locale: Locale) {
     description: study.summary[locale],
     thumbnailUrl: absoluteUrl(thumb),
     embedUrl: `https://www.youtube.com/embed/${study.youtubeId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${study.youtubeId}`,
     url: absoluteUrl(localePath(locale, `/work/${study.slug}`)),
     ...(study.uploadDate ? { uploadDate: study.uploadDate } : {}),
     creator: { "@id": personJsonLd["@id"] },

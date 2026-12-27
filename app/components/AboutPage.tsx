@@ -2,7 +2,7 @@ import Link from "next/link";
 import { adscadia } from "../lib/adscadia";
 import { copy } from "../lib/copy";
 import { faq } from "../lib/faq";
-import { absoluteUrl, contactEmail, localePath, mailto, personJsonLd, socialLinks, steamHayakuUrl, steamRockBottomUrl, type Locale } from "../lib/site";
+import { absoluteUrl, contactEmail, contentUpdated, localePath, mailto, personJsonLd, socialLinks, steamHayakuUrl, steamRockBottomUrl, type Locale } from "../lib/site";
 import { Backdrop } from "./Backdrop";
 import { Career } from "./Career";
 import { Footer } from "./Footer";
@@ -81,7 +81,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "ProfilePage", url, inLanguage: locale, mainEntity: personJsonLd },
+            { "@type": "ProfilePage", url, inLanguage: locale, dateModified: contentUpdated, mainEntity: personJsonLd },
             {
               "@type": "FAQPage",
               "@id": `${url}#faq`,

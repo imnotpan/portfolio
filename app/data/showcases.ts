@@ -73,8 +73,8 @@ export const showcases: Showcase[] = [
       es: "Fondos parallax en pixel art para juegos | Kevin Medina",
     },
     description: {
-      en: "Freelance pixel artist for hire: parallax backgrounds for 2D games, drawn in separate layers. Seven worlds that move on the page, from a castle to a bamboo forest.",
-      es: "Pixel artist freelance: fondos con parallax para juegos 2D, dibujados en capas separadas. Siete mundos que se mueven en la página, de un castillo a un bosque de bambú.",
+      en: "Freelance pixel artist for hire: parallax backgrounds for 2D games, in separate layers. Seven worlds that move on the page, from a castle to a bamboo forest.",
+      es: "Pixel artist freelance: fondos parallax para juegos 2D, en capas separadas. Siete mundos que se mueven en la página, de un castillo a un bosque de bambú.",
     },
     kicker: { en: "Game art · for hire", es: "Arte de juego · freelance" },
     h1: { en: "Parallax backgrounds in pixel art", es: "Fondos con parallax en pixel art" },
