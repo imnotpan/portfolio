@@ -47,13 +47,13 @@ export const services: Service[] = [
       en: [
         "Most of my game work starts from a gameplay screen, not a single asset. A mockup fixes character scale, palette and terrain readability before anything gets animated. That is the approach behind the Celtic, Castle, Western and Platform Goblin mockups below.",
         "Backgrounds are delivered in separate layers, from sky to foreground, so the team can set the parallax and swap pieces inside the engine without asking for a new export.",
-        "For characters, enemies and bosses I design and animate the whole set: idle, run, attack, hit and death. You can check the timing on the home page: there are 19 characters and 72 animations there, among them a boss, the Goblin King, with three attacks, a run and a death. You get engine-ready sprite sheets and the layered .aseprite source.",
+        "For characters, enemies and bosses I design and animate the whole set: idle, run, attack, hit and death. You can check the timing on the home page: there are 19 characters and 71 animations there, among them a boss, the Goblin King, with three attacks, a run and a death. You get engine-ready sprite sheets and the layered .aseprite source.",
         "Projects range from full art direction (Nuclear Dome: characters, enemy roster, weapons, UI and a domed arena) to one character with skins, menus and levels (Anomaly Rat).",
       ],
       es: [
         "Casi todo mi trabajo para juegos parte de una pantalla de gameplay, no de un asset suelto. Un mockup fija la escala de los personajes, la paleta y la lectura del terreno antes de animar nada: es el enfoque detrás de los mockups Celtic, Castle, Western y Platform Goblin.",
         "Los fondos van en capas separadas, del cielo al primer plano, para que el equipo ajuste el parallax y cambie piezas dentro del motor sin pedir otra exportación.",
-        "En personajes, enemigos y jefes diseño y animo el set completo: reposo, carrera, ataque, daño y muerte. Los tiempos se pueden revisar en la portada: hay 19 personajes y 72 animaciones, entre ellos un jefe, el Rey goblin, con tres ataques, carrera y muerte. Entrego sprite sheets listos para el motor y el archivo .aseprite por capas.",
+        "En personajes, enemigos y jefes diseño y animo el set completo: reposo, carrera, ataque, daño y muerte. Los tiempos se pueden revisar en la portada: hay 19 personajes y 71 animaciones, entre ellos un jefe, el Rey goblin, con tres ataques, carrera y muerte. Entrego sprite sheets listos para el motor y el archivo .aseprite por capas.",
         "Los proyectos van desde la dirección de arte completa (Nuclear Dome: personajes, enemigos, armas, interfaz y una arena bajo una cúpula) hasta un personaje con skins, menús y niveles (Anomaly Rat).",
       ],
     },
