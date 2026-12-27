@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "./data/services";
+import { showcases } from "./data/showcases";
 import { caseStudies } from "./data/work";
 import { getMedia } from "./lib/media";
 import { absoluteUrl, contentUpdated, localePath } from "./lib/site";
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pair("/", { priority: 1 }),
     ...services.flatMap((service) => pair(`/${service.slug}`, { priority: 0.9 })),
+    ...showcases.flatMap((showcase) => pair(`/${showcase.slug}`, { priority: 0.9, images: [absoluteUrl(`/og/${showcase.slug}.jpg`)] })),
     ...pair("/about", { priority: 0.6 }),
     ...caseStudies.flatMap((study) =>
       pair(`/work/${study.slug}`, {

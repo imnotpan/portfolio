@@ -2,7 +2,7 @@ import type { Locale } from "./site";
 
 export const copy = {
   en: {
-    nav: { work: "Work", animation: "Animation", about: "About", contact: "Contact", language: "Español", languageShort: "ES", skip: "Skip to content" },
+    nav: { work: "Work", play: "Characters", about: "About", contact: "Contact", language: "Español", languageShort: "ES", skip: "Skip to content" },
     hero: {
       kicker: "Freelance pixel artist & animator",
       title: "Pixel art & animation for games, brands and music.",
@@ -29,7 +29,6 @@ export const copy = {
     contact: {
       kicker: "Contact",
       title: "Let’s make something.",
-      window: "new_message.txt",
       to: "To",
       send: "Write email",
       lead: "Game studios, agencies, brands and musicians: send me your brief — from a single sprite or a social loop to a full music video.",
@@ -50,7 +49,7 @@ export const copy = {
     service: { how: "How I work", makes: "What I make", formats: "Delivered as", clients: "Clients", projects: "Projects", deliverables: "Deliverables", more: "More about" },
   },
   es: {
-    nav: { work: "Trabajo", animation: "Animación", about: "Sobre mí", contact: "Contacto", language: "English", languageShort: "EN", skip: "Saltar al contenido" },
+    nav: { work: "Trabajo", play: "Personajes", about: "Sobre mí", contact: "Contacto", language: "English", languageShort: "EN", skip: "Saltar al contenido" },
     hero: {
       kicker: "Pixel artist y animador freelance",
       title: "Pixel art y animación para videojuegos, marcas y música.",
@@ -77,7 +76,6 @@ export const copy = {
     contact: {
       kicker: "Contacto",
       title: "Hagamos algo.",
-      window: "nuevo_mensaje.txt",
       to: "Para",
       send: "Escribir correo",
       lead: "Estudios, agencias, marcas y músicos: envíame tu brief, desde un sprite o un loop para redes hasta un videoclip completo.",

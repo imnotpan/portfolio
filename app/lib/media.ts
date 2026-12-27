@@ -1,4 +1,5 @@
 import manifest from "../data/media.json";
+import native from "../data/native.json";
 
 export type MediaEntry = {
   src: string;
@@ -22,6 +23,14 @@ export type MediaEntry = {
 };
 
 const media = manifest as Record<string, MediaEntry>;
+
+/** Pieces that were exported bigger than they were drawn go back to one pixel per pixel (scripts/build-native.py). */
+for (const entry of Object.values(media)) {
+  const own = (native as unknown as Record<string, { src: string; size: [number, number] }>)[entry.src];
+  if (!own) continue;
+  const [width, height] = own.size;
+  Object.assign(entry, { src: own.src, width, height, nativeWidth: width, nativeHeight: height, scale: 1, pixelated: true, thumb: undefined });
+}
 
 export function getMedia(source: string): MediaEntry {
   const entry = media[source];

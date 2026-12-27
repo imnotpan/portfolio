@@ -5,6 +5,8 @@ import { useState } from "react";
 /** YouTube thumbnail that only loads the real player after a click. */
 type VideoFacadeProps = {
   id: string;
+  /** A better copy than YouTube's. */
+  film?: string;
   title: string;
   playLabel: string;
   /** Self-hosted thumbnail renditions (see scripts/build-media.mjs). */
@@ -12,12 +14,14 @@ type VideoFacadeProps = {
   eager?: boolean;
 };
 
-export function VideoFacade({ id, title, playLabel, image, eager = false }: VideoFacadeProps) {
+export function VideoFacade({ id, film, title, playLabel, image, eager = false }: VideoFacadeProps) {
   const [active, setActive] = useState(false);
 
   return (
     <div className="video-facade">
-      {active ? (
+      {active && film ? (
+        <video src={film} poster={image.src} controls autoPlay playsInline />
+      ) : active ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}

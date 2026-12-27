@@ -1,4 +1,5 @@
 import { services } from "../data/services";
+import { showcases, type Showcase } from "../data/showcases";
 import type { CaseStudy } from "../data/work";
 import { getMedia } from "./media";
 import { absoluteUrl, artistName, contactEmail, localePath, personJsonLd, siteName, siteUrl, socialProfiles, type Locale } from "./site";
@@ -32,7 +33,7 @@ export function professionalServiceJsonLd(locale: Locale = "en") {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: locale === "es" ? "Servicios de pixel art" : "Pixel art services",
-      itemListElement: services.map((service) => ({
+      itemListElement: [...services, ...showcases].map((service) => ({
         "@type": "Offer",
         itemOffered: serviceJsonLd(service.slug, locale, false),
       })),
@@ -41,8 +42,8 @@ export function professionalServiceJsonLd(locale: Locale = "en") {
 }
 
 /** One Service node; `withProvider` is off inside the catalog to avoid a cycle. */
-export function serviceJsonLd(slug: (typeof services)[number]["slug"], locale: Locale, withProvider = true) {
-  const service = services.find((item) => item.slug === slug)!;
+export function serviceJsonLd(slug: (typeof services)[number]["slug"] | Showcase["slug"], locale: Locale, withProvider = true) {
+  const service = [...services, ...showcases].find((item) => item.slug === slug)!;
   const url = absoluteUrl(localePath(locale, `/${service.slug}`));
   return {
     "@type": "Service",

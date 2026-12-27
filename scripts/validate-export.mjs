@@ -6,7 +6,10 @@ import { join, resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const out = join(root, "out");
 const { caseStudies } = await import(join(root, "app/data/work.ts"));
+const { services } = await import(join(root, "app/data/services.ts"));
+const { showcases } = await import(join(root, "app/data/showcases.ts"));
 const projectSlugs = caseStudies.map((study) => study.slug);
+const serviceSlugs = [...services, ...showcases].map((service) => service.slug);
 const errors = [];
 
 function resolvePage(pathname) {
@@ -49,6 +52,11 @@ for (const slug of projectSlugs) {
   validatePage({ pathname: `/es/work/${slug}`, lang: "es", alternates: true });
 }
 
+for (const slug of serviceSlugs) {
+  validatePage({ pathname: `/${slug}`, lang: "en", alternates: true });
+  validatePage({ pathname: `/es/${slug}`, lang: "es", alternates: true });
+}
+
 for (const file of ["404.html", "robots.txt", "sitemap.xml", "staticwebapp.config.json"]) {
   check(existsSync(join(out, file)), `/${file}: export is missing`);
 }
@@ -69,4 +77,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Validated ${projectSlugs.length * 2 + 4} indexable pages plus robots, sitemap and 404.`);
+console.log(`Validated ${(projectSlugs.length + serviceSlugs.length) * 2 + 4} indexable pages plus robots, sitemap and 404.`);

@@ -11,9 +11,10 @@ export const contactEmail = "contact@imnotapan.com";
  * Bump it by hand whenever copy, artwork or structured data change: search
  * engines stop trusting lastmod that moves on every deploy.
  */
-export const contentUpdated = "2026-12-06";
+export const contentUpdated = "2026-12-27";
 export const defaultOgImage = "/og-image.png";
 export const itchProfileUrl = "https://imnotapan.itch.io";
+export const linkedinUrl = "https://www.linkedin.com/in/kevin-medina-r/";
 export const youtubeChannelUrl = "https://www.youtube.com/@imnotapan";
 export const steamHayakuUrl = "https://store.steampowered.com/app/2402500/Hayaku_and_the_Island_of_Darkness/";
 export const steamRockBottomUrl = "https://store.steampowered.com/app/4297840/Rock_Bottom/";
@@ -23,6 +24,7 @@ export const socialLinks = [
   { label: "X / Twitter", href: "https://twitter.com/imnotapan/" },
   { label: "YouTube", href: youtubeChannelUrl },
   { label: "itch.io", href: itchProfileUrl },
+  { label: "LinkedIn", href: linkedinUrl },
 ];
 
 export const socialProfiles = socialLinks.map((link) => link.href);
@@ -96,7 +98,7 @@ export const personJsonLd = {
   alternateName: siteName,
   jobTitle: "Pixel Artist & Animator",
   description:
-    "Kevin Medina (IMNOTAPAN) is a freelance pixel artist and animator from Chile. He makes sprites, tilesets and environments for indie games on Steam such as Hayaku! Island of Darkness and Rock Bottom, and animated pixel art music videos such as Minina by Carre & Spreen (26M+ views on YouTube).",
+    "Kevin Medina (IMNOTAPAN) is a freelance pixel artist and animator from Chile, available for hire. He makes characters, sprite animation, tilesets and environments for games, and animated pixel art music videos such as Minina by Carre & Spreen (26M+ views on YouTube). He is working on two Steam games, Rock Bottom and Hayaku! Island of Darkness, and runs the game studio Adscadia, which made the official Jere Klein mobile game.",
   url: siteUrl,
   mainEntityOfPage: `${siteUrl}/about`,
   nationality: { "@type": "Country", name: "Chile" },
@@ -107,6 +109,8 @@ export const personJsonLd = {
   knowsAbout: [
     "Pixel art",
     "Sprite animation",
+    "Boss and enemy animation",
+    "Parallax backgrounds",
     "Character design",
     "Environment art",
     "Tileset design",
@@ -115,5 +119,6 @@ export const personJsonLd = {
     "Isometric pixel art",
     "Aseprite",
   ],
+  worksFor: { "@type": "Organization", "@id": "https://adscadia.com/#organization", name: "Adscadia", url: "https://adscadia.com", founder: { "@id": `${siteUrl}/#kevin-medina` } },
   sameAs: socialProfiles,
 };

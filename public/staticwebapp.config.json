@@ -25,6 +25,16 @@
       }
     },
     {
+      "route": "/work/hayaku-island-of-darkness",
+      "redirect": "/about",
+      "statusCode": 302
+    },
+    {
+      "route": "/es/work/hayaku-island-of-darkness",
+      "redirect": "/es/about",
+      "statusCode": 302
+    },
+    {
       "route": "/*",
       "headers": {
         "Cache-Control": "public, max-age=0, must-revalidate"

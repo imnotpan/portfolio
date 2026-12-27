@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { focusFit, pixelFit } from "../lib/tiles";
 
 export type LightboxItem = {
   id: string;
@@ -38,25 +39,35 @@ function Arrow({ flip = false }: { flip?: boolean }) {
   );
 }
 
-/** Largest whole-number zoom that fits, so every art pixel stays square. */
-function useIntegerScale(stage: HTMLElement | null, item: LightboxItem | null) {
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+/** How much of the window a piece may take: around it there is always air. */
+const [MOST_W, MOST_H] = [1500, 1000];
+
+/**
+ * The size at which the whole piece is seen, never cut. Pixel art goes at a whole number of dots of the screen per pixel;
+ * only what is bigger than the window at its own size is made smaller, softly.
+ */
+function useWholeSize(stage: HTMLElement | null, item: LightboxItem | null) {
+  const [size, setSize] = useState<{ width: number; height: number; soft: boolean } | null>(null);
 
   useEffect(() => {
-    if (!stage || !item?.pixelated) return;
+    if (!stage || !item) return;
     const fit = () => {
       const style = getComputedStyle(stage);
-      const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const scale = Math.max(1, Math.floor(Math.min(width / item.nativeWidth, height / item.nativeHeight)));
-      setSize({ width: item.nativeWidth * scale, height: item.nativeHeight * scale });
+      const width = Math.min(MOST_W, stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+      const height = Math.min(MOST_H, stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+      const [w, h] = item.pixelated ? [item.nativeWidth, item.nativeHeight] : [item.width, item.height];
+      const dots = window.devicePixelRatio || 1;
+      const most = Math.min(width / w, height / h);
+      const whole = Math.floor(most * dots) / dots;
+      const scale = item.pixelated && whole ? whole : Math.min(most, item.pixelated ? most : 1);
+      setSize({ width: w * scale, height: h * scale, soft: scale !== whole });
     };
     const observer = new ResizeObserver(fit);
     observer.observe(stage);
     return () => observer.disconnect();
   }, [stage, item]);
 
-  return item?.pixelated ? size : null;
+  return size;
 }
 
 export function GalleryShell({ items, filters, labels, children }: GalleryShellProps) {
@@ -64,6 +75,7 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
   const [filter, setFilter] = useState(filters[0]?.id ?? "");
   const [index, setIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
 
   // Only step through tiles that are actually on screen.
@@ -71,7 +83,9 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
   const active = index === null ? null : visible[index];
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const zoom = useIntegerScale(stage, active);
+  const size = useWholeSize(stage, active);
+  const look = size ? { width: size.width, height: size.height } : { visibility: "hidden" as const };
+  const sharp = active?.pixelated && !size?.soft ? "is-pixelated" : undefined;
 
   // Restore a shared filter (?f=characters) on load.
   useEffect(() => {
@@ -95,6 +109,43 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
     for (const image of document.querySelectorAll<HTMLImageElement>(".tile img")) {
       if (image.loading === "lazy" && image.getClientRects().length > 0) image.loading = "eager";
     }
+  }, [filter]);
+
+  // The wall goes from side to side of the window: every pixel piece takes the whole zoom that suits its tile.
+  useEffect(() => {
+    const all = [...grid.current!.querySelectorAll<HTMLElement>(".tile")].filter((tile) => tile.dataset.category === filter);
+    const tiles = all.filter((tile) => tile.classList.contains("tile-px"));
+    const fit = () => {
+      // Row by row, each piece in the first row where it fits; what a row has left over goes to its narrowest pieces.
+      for (const tile of all) tile.style.gridArea = "";
+      const across = getComputedStyle(grid.current!).gridTemplateColumns.split(" ").length;
+      const rows: { tile: HTMLElement; span: number; own: number }[][] = [];
+      const taken = (row: { span: number }[]) => row.reduce((sum, { span }) => sum + span, 0);
+      for (const tile of all) {
+        const own = Math.min(across, Number(getComputedStyle(tile).gridColumnStart.match(/span (\d)/)?.[1] ?? 1));
+        const row = rows.find((candidate) => taken(candidate) + own <= across) ?? rows[rows.push([]) - 1];
+        row.push({ tile, span: own, own });
+      }
+      rows.forEach((row, y) => {
+        while (taken(row) < across) row.reduce((least, piece) => (piece.span <= least.span ? piece : least)).span++;
+        let x = 1;
+        for (const { tile, span, own } of row) {
+          tile.style.gridArea = `${y + 1} / ${x} / auto / span ${span}`;
+          tile.classList.toggle("tile-fill", span > own);
+          x += span;
+        }
+      });
+      for (const tile of tiles) {
+        const { nw, nh, fx, zoom, contain, gap } = tile.dataset;
+        const [w, h] = [tile.clientWidth, tile.clientHeight];
+        const size: [number, number, number, number] = [Number(nw), Number(nh), w, h];
+        const s = fx ? focusFit(...size, Number(zoom)) : pixelFit(...size, { contain: contain === "1", maxGap: Number(gap) });
+        tile.style.setProperty("--s", String(s));
+      }
+    };
+    const size = new ResizeObserver(fit);
+    size.observe(grid.current!);
+    return () => size.disconnect();
   }, [filter]);
 
   useEffect(() => {
@@ -170,15 +221,15 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
 
   return (
     <>
-      <div className="filter-bar" role="toolbar" aria-label={labels.filter}>
+      <div className="kinds" role="toolbar" aria-label={labels.filter}>
         {filters.map((option) => (
           <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => chooseFilter(option.id)}>
             {option.label}
           </button>
         ))}
       </div>
-
       <div
+        ref={grid}
         className="gallery-grid"
         data-filter={filter}
         onClick={(event) => {
@@ -215,13 +266,13 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
             <div className="lightbox-stage" key={active.id} ref={setStage}>
               <div className="lightbox-frame" style={{ background: active.bg }}>
                 {active.video ? (
-                  <video className={active.pixelated ? "is-pixelated" : undefined} style={zoom ?? undefined} poster={active.poster} width={active.width} height={active.height} autoPlay muted loop playsInline aria-label={active.title}>
+                  <video className={sharp} style={look} poster={active.poster} width={active.width} height={active.height} autoPlay muted loop playsInline aria-label={active.title}>
                     {active.webm ? <source src={active.webm} type="video/webm" /> : null}
                     <source src={active.src} type="video/mp4" />
                   </video>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className={active.pixelated ? "is-pixelated" : undefined} style={zoom ?? undefined} src={active.src} alt={active.title} width={active.width} height={active.height} />
+                  <img className={sharp} style={look} src={active.src} alt={active.title} width={active.width} height={active.height} />
                 )}
               </div>
             </div>

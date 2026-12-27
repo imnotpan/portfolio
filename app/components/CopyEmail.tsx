@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { contactEmail } from "../lib/site";
 
-export function CopyEmail({ label, copiedLabel }: { label: string; copiedLabel: string }) {
+export function CopyEmail({ label, copiedLabel, className = "button button-ghost" }: { label: string; copiedLabel: string; className?: string }) {
   const [copied, setCopied] = useState(false);
 
   return (
     <button
       type="button"
-      className="button button-ghost"
+      className={className}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(contactEmail);

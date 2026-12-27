@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "../data/services";
+import { showcases } from "../data/showcases";
 import { copy } from "../lib/copy";
 import { contactEmail, localePath, socialLinks, type Locale } from "../lib/site";
 
@@ -12,15 +13,16 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="footer-grid">
         <div>
           <p className="footer-brand">IMNOTAPAN</p>
-          <p className="footer-note">Kevin Medina · {locale === "es" ? "Artista de pixel art y animador" : "Pixel artist & animator"} · {t.footer.location}</p>
+          <p className="footer-note">Kevin Medina<br />{locale === "es" ? "Artista de pixel art y animador" : "Pixel artist & animator"} · {t.footer.location}</p>
           <a className="footer-mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </div>
         <nav aria-label={locale === "es" ? "Secciones" : "Sections"} className="footer-links">
           <Link href={`${home}#work`}>{t.nav.work}</Link>
-          <Link href={`${home}#animation`}>{t.nav.animation}</Link>
+          <Link href={`${home}#characters`}>{t.nav.play}</Link>
+          <Link href={`${home}#adscadia`}>Adscadia</Link>
           <Link href={`${home}#contact`}>{t.nav.contact}</Link>
           <Link href={localePath(locale, "/about")}>{t.nav.about}</Link>
-          {services.map((service) => (
+          {[...services, ...showcases].map((service) => (
             <Link key={service.slug} href={localePath(locale, `/${service.slug}`)}>{service.name[locale]}</Link>
           ))}
         </nav>

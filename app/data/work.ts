@@ -26,6 +26,8 @@ export type CaseStudy = {
   cover: string;
   gallery: string[];
   youtubeId?: string;
+  /** The video itself, with its sound, where there is a good copy: it plays instead of the one on YouTube, which blurs the pixels. */
+  film?: string;
   /** YouTube publish date (ISO), required by VideoObject. */
   uploadDate?: string;
   stat?: { value: string; label: Localized };
@@ -69,36 +71,6 @@ export const caseStudies: CaseStudy[] = [
     youtubeId: "oE2rfyhIsuk",
     uploadDate: "2023-07-08T17:00:16-07:00",
     stat: { value: "26M+", label: { en: "views on YouTube", es: "reproducciones en YouTube" } },
-  },
-  {
-    slug: "hayaku-island-of-darkness",
-    title: "Hayaku! Island of Darkness",
-    client: "Hayaku! (Steam)",
-    kind: { en: "Indie game · in production", es: "Videojuego indie · en producción" },
-    category: "environments",
-    summary: {
-      en: "Background and tileset art for Hayaku! Island of Darkness, a side-scrolling action game coming to Steam.",
-      es: "Fondos y tilesets para Hayaku! Island of Darkness, un juego de acción de desplazamiento lateral que llegará a Steam.",
-    },
-    body: {
-      en: [
-        "I work as a background and tileset artist on Hayaku! Island of Darkness, building playable spaces and layered backdrops that keep gameplay readable while giving each area its own mood.",
-        "The work covers modular tiles, parallax background layers and set dressing designed to be assembled by the team inside the engine.",
-      ],
-      es: [
-        "Trabajo como artista de fondos y tilesets en Hayaku! Island of Darkness, construyendo espacios jugables y fondos por capas que mantienen la lectura del gameplay y dan identidad a cada zona.",
-        "El trabajo incluye tiles modulares, capas de fondo con parallax y elementos de ambientación pensados para que el equipo los arme directamente en el motor.",
-      ],
-    },
-    role: { en: "Background & tileset artist", es: "Artista de fondos y tilesets" },
-    deliverables: {
-      en: ["Modular tilesets", "Parallax backgrounds", "Environment props"],
-      es: ["Tilesets modulares", "Fondos con parallax", "Props de escenario"],
-    },
-    tools: ["Aseprite"],
-    cover: "/images/static/img/Environment/hayaku_1.png",
-    gallery: ["/images/static/img/Environment/hayaku_2.png"],
-    link: { href: "https://store.steampowered.com/app/2402500/Hayaku_and_the_Island_of_Darkness/", label: { en: "Wishlist on Steam", es: "Agrégalo a tu lista de deseados en Steam" } },
   },
   {
     slug: "esencia-lekays-music-video",
@@ -169,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
     kind: { en: "Film intro", es: "Intro de película" },
     category: "animation",
     summary: {
-      en: "Pixel art animated intro for the digital film “Que Mierda es Esto”, featured by CNN Chile, La Cuarta and AS Chile.",
-      es: "Intro animada en pixel art para la película digital “Que Mierda es Esto”, destacada por CNN Chile, La Cuarta y AS Chile.",
+      en: "Pixel art animated intro for the digital film “Que Mierda es Esto”, featured by CNN\u00a0Chile, La\u00a0Cuarta and AS\u00a0Chile.",
+      es: "Intro animada en pixel art para la película digital “Que Mierda es Esto”, destacada por CNN\u00a0Chile, La\u00a0Cuarta y AS\u00a0Chile.",
     },
     body: {
       en: [
@@ -189,6 +161,7 @@ export const caseStudies: CaseStudy[] = [
     cover: "",
     gallery: [],
     youtubeId: "8UqTzBiikf0",
+    film: "/media/film/zapping.mp4",
     uploadDate: "2022-08-25T15:12:07-07:00",
     stat: { value: "CNN Chile", label: { en: "covered the film nationally", es: "cubrió la película a nivel nacional" } },
     reach: { en: "Also featured by La Cuarta and AS Chile", es: "También destacada por La Cuarta y AS Chile" },
@@ -334,7 +307,7 @@ export const caseStudies: CaseStudy[] = [
       es: ["Escenario modular de castillo diseñado con profundidad por capas y una paleta acotada para construir mundos claros y listos para producción."],
     },
     role: { en: "Pixel artist", es: "Artista de pixel art" },
-    deliverables: { en: ["Level mockup", "Enemies", "Tileset"], es: ["Mockup de nivel", "Enemigos", "Tileset"] },
+    deliverables: { en: ["Level", "Enemies", "Tileset"], es: ["Nivel", "Enemigos", "Tileset"] },
     tools: ["Aseprite"],
     cover: mockup("Castle_Mockup.png"),
     gallery: ["/characters/BOSS.gif", "/characters/GOBLIN.gif", "/characters/KNIGHT.gif"],
@@ -410,7 +383,7 @@ export const caseStudies: CaseStudy[] = [
       es: ["Estudio de mundo de desplazamiento lateral que combina enemigos, terreno y elementos de fondo con una lectura clara del gameplay."],
     },
     role: { en: "Pixel artist", es: "Artista de pixel art" },
-    deliverables: { en: ["Level mockup", "Enemies", "Tileset"], es: ["Mockup de nivel", "Enemigos", "Tileset"] },
+    deliverables: { en: ["Level", "Enemies", "Tileset"], es: ["Nivel", "Enemigos", "Tileset"] },
     tools: ["Aseprite"],
     cover: mockup("PLATFORM GOBLIN.png"),
     gallery: [],
@@ -429,16 +402,16 @@ export type Artwork = {
   project?: string;
   /** Client or context shown under the title, e.g. "Carre & Spreen · 26M+ views". */
   credit?: Localized;
-  /** Takes two columns of the gallery: for landscape art that a square tile would crop too much. */
-  wide?: boolean;
+  /** Takes two columns of the gallery, everywhere or only in the 4-column desktop grid. Keep the rows full: 18 or 6 cells in the 3-column grid, 20 or 8 on desktop. */
+  wide?: boolean | "desktop";
   /** Letterbox instead of crop (sheets, line-ups, tall screens). */
   fit?: "contain";
-  /** Whole-number zoom on the 3-column desktop grid, when the automatic one is too small. */
-  zoom?: number;
   /** Which side stays in frame when the piece is wider than the tile. */
   align?: "right";
   /** Frames where the character is small: native centre of the character and a whole-number zoom, so it fills the tile. */
   focus?: { x: number; y: number; zoom: number };
+  /** Pixel art taller than its tile: the row of the drawing that goes at the top of the tile. */
+  from?: number;
   /** Tile background when the art's own edge colour differs from the sampled one. */
   bg?: string;
 };
@@ -447,46 +420,42 @@ const t = (en: string, es = en): Localized => ({ en, es });
 
 // Order within each category is the order on the home page: strongest first.
 export const artworks: Artwork[] = [
-  { id: "hayaku-1", title: t("Hayaku! Island of Darkness — level background", "Hayaku! Island of Darkness — fondo de nivel"), src: "/images/static/img/Environment/hayaku_1.png", category: "environments", project: "hayaku-island-of-darkness", credit: t("Tilesets & backgrounds · Steam game", "Tilesets y fondos · juego de Steam") },
-  { id: "knight", title: t("Knight — combat animation", "Caballero — animación de combate"), src: "/characters/KNIGHT.gif", category: "characters", project: "castle-environment-mockup", credit: t("Sprite animation", "Animación de sprite"), focus: { x: 87, y: 66, zoom: 4 } },
-  { id: "castle", title: t("Castle level mockup", "Mockup de nivel — castillo"), src: mockup("Castle_Mockup.png"), category: "mockups", project: "castle-environment-mockup", credit: t("Game mockup", "Mockup de juego") },
-  { id: "boss", title: t("Goblin King — boss idle", "Rey goblin — jefe"), src: "/characters/BOSS.gif", category: "characters", project: "castle-environment-mockup", credit: t("Boss sprite", "Sprite de jefe") },
-  { id: "engineer", title: t("Engineer — idle", "Ingeniero — reposo"), src: "/characters/Beams.gif", category: "characters", focus: { x: 90, y: 77, zoom: 5 } },
-  { id: "nuclear-player", title: t("Nuclear Dome — player run", "Nuclear Dome — personaje"), src: pixel("nuclear_dome", "main.gif"), category: "characters", project: "nuclear-dome-sci-fi-world", credit: t("Player character", "Personaje jugable") },
-  { id: "celtic", title: t("Celtic adventure mockup", "Mockup de aventura celta"), src: mockup("CELTIC - ZELDA LIKE.png"), category: "mockups", project: "celtic-fantasy-world", credit: t("Top-down game mockup", "Mockup de juego cenital") },
-  { id: "monster-roster", title: t("Enemy roster — 10 designs", "Galería de enemigos — 10 diseños"), src: "sequence/monster-roster", category: "characters", credit: t("Character design", "Diseño de personajes") },
-  { id: "hayaku-2", title: t("Hayaku! — frozen ridge", "Hayaku! — cumbre helada"), src: "/images/static/img/Environment/hayaku_2.png", category: "environments", project: "hayaku-island-of-darkness", credit: t("Hayaku! · Steam game", "Hayaku! · juego de Steam") },
-  { id: "rat-design", title: t("Rat — character design", "Rata — diseño de personaje"), src: "/characters/RatDesignFinal copy.gif", category: "characters", project: "rat-character-world-mockup", credit: t("Character animation", "Animación de personaje"), focus: { x: 86, y: 86, zoom: 6 } },
-  { id: "wolf", title: t("Wolf — base design", "Lobo — diseño base"), src: "/characters/BaseWolf.gif", category: "characters", focus: { x: 80, y: 78, zoom: 5 } },
-  { id: "bouncer", title: t("Bouncer — enemy", "Bouncer — enemigo"), src: "/characters/Bouncer.gif", category: "characters", focus: { x: 86, y: 57, zoom: 5 } },
-  { id: "western", title: t("Western scene", "Escena western"), src: mockup("WesternMockup.png"), category: "mockups", project: "western-world-environment-art", credit: t("Environment art", "Arte de escenario") },
-  { id: "hollowhorn", title: t("Hollowhorn Shaman"), src: "/characters/Hollowhorn Shaman.gif", category: "characters" },
-  { id: "orc", title: t("Orc gunner — run & shoot", "Orco artillero — correr y disparar"), src: "/characters/orc_enemy copy.gif", category: "characters", focus: { x: 92, y: 66, zoom: 5 } },
-  { id: "tinygolf-cast", title: t("Tiny Golf — cast", "Tiny Golf — elenco"), src: pixel("tinygolf", "img_4.png"), category: "characters", project: "tiny-golf-game-art", fit: "contain", bg: "#4aae28" },
-  { id: "asia", title: t("Pagoda in the mist", "Pagoda entre la niebla"), src: "/images/static/img/Environment/Asia_Background.png", category: "environments" },
-  { id: "paladinko", title: t("Paladinko — gameplay", "Paladinko — gameplay"), src: mockup("PALADINKO MOCKUP.png"), category: "mockups", project: "paladinko-game-art-mockup", fit: "contain" },
-  { id: "bamboo", title: t("Bamboo forest", "Bosque de bambú"), src: "/images/static/img/Environment/BambooForest.png", category: "environments" },
-  { id: "judge", title: t("Judge"), src: "/characters/Judge.gif", category: "characters", focus: { x: 88, y: 63, zoom: 6 } },
-  { id: "goblin", title: t("Goblin spearman", "Goblin lancero"), src: "/characters/GOBLIN.gif", category: "characters", project: "castle-environment-mockup", focus: { x: 86, y: 84, zoom: 4 } },
+  { id: "bouncer", title: t("Bouncer — enemy", "Bouncer — enemigo"), src: "loops/bouncer", category: "characters", focus: { x: 86, y: 66, zoom: 4 } },
+  { id: "hollowhorn", title: t("Hollowhorn Shaman"), src: "/characters/Hollowhorn Shaman.gif", category: "characters", focus: { x: 88, y: 62, zoom: 4 } },
+  { id: "orc", title: t("Orc gunner — run & shoot", "Orco artillero — correr y disparar"), src: "loops/orc", category: "characters", focus: { x: 90, y: 62, zoom: 4 } },
+  { id: "judge", title: t("Judge"), src: "loops/judge", category: "characters", focus: { x: 88, y: 63, zoom: 4 } },
+  { id: "knight", title: t("Knight — combat animation", "Caballero — animación de combate"), src: "loops/knight", category: "characters", project: "castle-environment-mockup", credit: t("Sprite animation", "Animación de sprite"), focus: { x: 90, y: 80, zoom: 4 } },
+  { id: "castle", title: t("Castle level mockup", "Mockup de nivel — castillo"), src: mockup("Castle_Mockup.png"), category: "mockups", project: "castle-environment-mockup", credit: t("Game mockup", "Mockup de juego"), wide: "desktop", from: 54 },
+  { id: "boss", title: t("Goblin King — boss with three attacks", "Rey goblin — jefe con tres ataques"), src: "loops/goblin-king", category: "characters", project: "castle-environment-mockup", credit: t("Boss sprite", "Sprite de jefe"), focus: { x: 90, y: 61, zoom: 4 }, wide: "desktop" },
+  { id: "engineer", title: t("Engineer — idle", "Ingeniero — reposo"), src: "loops/engineer", category: "characters", focus: { x: 90, y: 77, zoom: 4 } },
+  { id: "nuclear-player", title: t("Nuclear Dome — player run", "Nuclear Dome — personaje"), src: pixel("nuclear_dome", "main.gif"), category: "characters", project: "nuclear-dome-sci-fi-world", credit: t("Player character", "Personaje jugable"), focus: { x: 62, y: 34, zoom: 5 } },
+  { id: "celtic", title: t("Celtic adventure mockup", "Mockup de aventura celta"), src: mockup("CELTIC - ZELDA LIKE.png"), category: "mockups", project: "celtic-fantasy-world", credit: t("Top-down game mockup", "Mockup de juego cenital"), focus: { x: 118, y: 103, zoom: 1 } },
+  { id: "monster-roster", title: t("Enemy roster — 10 designs", "Galería de enemigos — 10 diseños"), src: "sequence/monster-roster", category: "characters", credit: t("Character design", "Diseño de personajes"), focus: { x: 88, y: 66, zoom: 4 } },
+  { id: "rat-design", title: t("Rat — character design", "Rata — diseño de personaje"), src: "/characters/RatDesignFinal copy.gif", category: "characters", project: "rat-character-world-mockup", credit: t("Character animation", "Animación de personaje"), focus: { x: 86, y: 86, zoom: 4 } },
+  { id: "wolf", title: t("Wolf — base design", "Lobo — diseño base"), src: "loops/wolf", category: "characters", focus: { x: 80, y: 78, zoom: 4 } },
+  { id: "western", title: t("Western scene", "Escena western"), src: mockup("WesternMockup.png"), category: "mockups", project: "western-world-environment-art", credit: t("Environment art", "Arte de escenario"), wide: "desktop" },
+  { id: "asia", title: t("Pagoda in the mist", "Pagoda entre la niebla"), src: "/images/static/img/Environment/Asia_Background.png", category: "environments", wide: true },
+  { id: "paladinko", title: t("Paladinko — gameplay", "Paladinko — gameplay"), src: mockup("PALADINKO MOCKUP.png"), category: "mockups", project: "paladinko-game-art-mockup", focus: { x: 170, y: 318, zoom: 2 } },
+  { id: "bamboo", title: t("Bamboo forest", "Bosque de bambú"), src: "/images/static/img/Environment/BambooForest.png", category: "environments", wide: "desktop" },
+  { id: "goblin", title: t("Goblin spearman", "Goblin lancero"), src: "loops/goblin", category: "characters", project: "castle-environment-mockup", focus: { x: 88, y: 84, zoom: 4 } },
   { id: "ufo", title: t("UFO Grab — arcade cabinet", "UFO Grab — máquina arcade"), src: mockup("Mockup-UFOGRAB copy.png"), category: "mockups", project: "ufo-grab-arcade-game-mockup" },
-  { id: "nova-beach", title: t("Nova beach market", "Mercado de Nova Beach"), src: "/images/static/img/Environment/Nova_Beach_Background.png", category: "environments" },
+  { id: "nova-beach", title: t("Nova beach market", "Mercado de Nova Beach"), src: "/images/static/img/Environment/Nova_Beach_Background.png", category: "environments", wide: "desktop" },
   { id: "platform-goblin", title: t("Platform Goblin level", "Nivel Platform Goblin"), src: mockup("PLATFORM GOBLIN.png"), category: "mockups", project: "platform-goblin-game-world" },
-  { id: "enemy-b", title: t("Enemy B — crawler", "Enemigo B — reptante"), src: "/characters/EnemyB.gif", category: "characters", focus: { x: 91, y: 66, zoom: 5 } },
-  { id: "warrior", title: t("Warrior — sword swing", "Guerrero — ataque"), src: pixel("warrior", "img_0.gif"), category: "characters" },
-  { id: "gunner-design", title: t("Gunner — character design", "Artillero — diseño de personaje"), src: "/characters/Design Character v3.gif", category: "characters", focus: { x: 94, y: 72, zoom: 5 } },
-  { id: "topdown-hero", title: t("Top-down hero — run cycle", "Héroe cenital — carrera"), src: "/characters/CharacterAnims 0BACKUP copy.gif", category: "characters", focus: { x: 88, y: 62, zoom: 6 } },
-  { id: "enemy-c", title: t("Enemy C — beetle", "Enemigo C — escarabajo"), src: "/characters/EnemyC.gif", category: "characters", focus: { x: 94, y: 62, zoom: 5 } },
-  { id: "swordswoman", title: t("Swordswoman — platformer scene", "Espadachina — escena de plataformas"), src: "/characters/Player_backup_1 copy.gif", category: "characters", focus: { x: 88, y: 65, zoom: 5 } },
-  { id: "haaland", title: t("Haaland — base design", "Haaland — diseño base"), src: "/characters/HAALAN_BASE.png", category: "characters", fit: "contain", zoom: 2, align: "right" },
+  { id: "enemy-b", title: t("Enemy B — crawler", "Enemigo B — reptante"), src: "/characters/EnemyB.gif", category: "characters", focus: { x: 91, y: 66, zoom: 4 } },
+  { id: "warrior", title: t("Warrior — sword swing", "Guerrero — ataque"), src: pixel("warrior", "img_0.gif"), category: "characters", focus: { x: 56, y: 58, zoom: 4 } },
+  { id: "gunner-design", title: t("Gunner — character design", "Artillero — diseño de personaje"), src: "loops/gunner", category: "characters", focus: { x: 96, y: 66, zoom: 4 } },
+  { id: "topdown-hero", title: t("Top-down hero — run cycle", "Héroe cenital — carrera"), src: "/characters/CharacterAnims 0BACKUP copy.gif", category: "characters", focus: { x: 88, y: 62, zoom: 4 } },
+  { id: "enemy-c", title: t("Enemy C — beetle", "Enemigo C — escarabajo"), src: "/characters/EnemyC.gif", category: "characters", focus: { x: 94, y: 62, zoom: 4 } },
+  { id: "haaland", title: t("Haaland — base design", "Haaland — diseño base"), src: "/characters/HAALAN_BASE.png", category: "illustration", focus: { x: 139, y: 50, zoom: 3 }, wide: true },
   { id: "challenge", title: t("Sky fortress", "Fortaleza en el cielo"), src: "/images/static/img/Environment/Challenge_Background.png", category: "environments" },
   { id: "parallax-forest", title: t("Bamboo forest — parallax", "Bosque de bambú — parallax"), src: "/images/static/img/Environment/pixel-parallax-full-horizontal-1x (3).gif", category: "environments" },
-  { id: "esecorte-crew", title: t("Crew portrait", "Retrato de grupo"), src: pixel("esecorte", "main.png"), category: "illustration", wide: true },
+  { id: "esecorte-crew", title: t("Crew portrait", "Retrato de grupo"), src: pixel("esecorte", "main.png"), category: "illustration", wide: "desktop" },
   { id: "sketch", title: t("Sketch — portrait", "Boceto — retrato"), src: "/images/static/img/Illustrations/BOCETO.png", category: "illustration" },
   { id: "brb-screen", title: t("BRB screen — stream identity", "Pantalla BRB — identidad de stream"), src: "/images/static/img/Illustrations/BRB SCREEN.png", category: "illustration", wide: true },
   { id: "sketch-2", title: t("Sketch — figure under the moon", "Boceto — figura bajo la luna"), src: "/images/static/img/Illustrations/BOCETO 2.png", category: "illustration" },
   { id: "gremlin", title: t("Painterly Gremlin", "Painterly Gremlin"), src: "/images/static/img/Illustrations/Painterly_Gremlin.png", category: "illustration", wide: true },
   { id: "starting-soon", title: t("Stream identity — Starting soon screen", "Identidad de stream — pantalla Starting soon"), src: "/images/static/img/Illustrations/STARTING SOON copy.png", category: "illustration" },
-  { id: "tank", title: t("Tank between cones", "Tanque entre conos"), src: pixel("esecorte", "img_6.png"), category: "illustration", wide: true },
+  { id: "tank", title: t("Tank between cones", "Tanque entre conos"), src: pixel("esecorte", "img_6.png"), category: "illustration", wide: "desktop" },
   { id: "poster-speakers", title: t("Workshop 2025 — speakers poster", "Workshop 2025 — afiche de expositores"), src: pixel("postersuach", "main.png"), category: "illustration", project: "workshop-poster-series" },
   { id: "monument", title: t("Monument — “¡Venceremos!”", "Monumento — «¡Venceremos!»"), src: pixel("wakeup", "img_2.png"), category: "illustration", wide: true },
   { id: "poster-autumn", title: t("Workshop 2025 — autumn poster", "Workshop 2025 — afiche de otoño"), src: pixel("postersuach", "img_1.png"), category: "illustration", project: "workshop-poster-series" },

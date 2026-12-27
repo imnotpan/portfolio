@@ -1,0 +1,51 @@
+{
+ "/media/illustrations/painterly-gremlin.webp": {
+  "src": "/media/native/painterly-gremlin.webp",
+  "size": [
+   240,
+   135
+  ]
+ },
+ "/media/illustrations/starting-soon.webp": {
+  "src": "/media/native/starting-soon.webp",
+  "size": [
+   240,
+   135
+  ]
+ },
+ "/media/illustrations/brb-screen.webp": {
+  "src": "/media/native/brb-screen.webp",
+  "size": [
+   240,
+   135
+  ]
+ },
+ "/media/illustrations/boceto.webp": {
+  "src": "/media/native/boceto.webp",
+  "size": [
+   135,
+   180
+  ]
+ },
+ "/media/mockups/castle-mockup.webp": {
+  "src": "/media/native/castle-mockup.webp",
+  "size": [
+   481,
+   361
+  ]
+ },
+ "/media/mockups/nuclear-dome.webp": {
+  "src": "/media/native/nuclear-dome.webp",
+  "size": [
+   640,
+   360
+  ]
+ },
+ "/media/pixel/minina/main.webp": {
+  "src": "/media/native/main.webp",
+  "size": [
+   234,
+   234
+  ]
+ }
+}

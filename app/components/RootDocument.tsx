@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { artistName, personJsonLd, siteName, siteUrl, type Locale } from "../lib/site";
 import { professionalServiceJsonLd, studioId } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
+import { Sparks } from "./Sparks";
 import "../globals.css";
 
-// "optional": body copy never re-paints late on slow connections (protects LCP).
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "optional" });
+/** Body copy: Archivo (OFL), the family the title face is drawn from. */
+const sans = localFont({ src: "../fonts/Archivo.woff2", weight: "100 900", variable: "--font-sans", display: "swap", adjustFontFallback: "Arial" });
 const pixel = localFont({
   src: "../fonts/AsepriteFont.woff2",
   variable: "--font-pixel",
@@ -26,6 +26,15 @@ const pixel = localFont({
   adjustFontFallback: false,
 });
 
+/** The titles: Archivo, bold and condensed, redrawn on a pixel grid (scripts/build-type.py). 1 art pixel = 1/20 em. */
+const display = localFont({
+  src: "../fonts/Bumper.woff2",
+  variable: "--font-display",
+  display: "swap",
+  fallback: ["Impact", "Haettenschweiler", "sans-serif"],
+  adjustFontFallback: false,
+});
+
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
@@ -37,13 +46,13 @@ export const rootMetadata: Metadata = {
 };
 
 export const rootViewport: Viewport = {
-  themeColor: "#fbfaf7",
-  colorScheme: "light",
+  themeColor: "#17112b",
+  colorScheme: "dark",
 };
 
 export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale} className={`${sans.variable} ${pixel.variable}`}>
+    <html lang={locale} className={`${sans.variable} ${pixel.variable} ${display.variable}`}>
       <body>
         <JsonLd
           data={{
@@ -65,6 +74,9 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
           }}
         />
         {children}
+        {/* The tape all of this was recorded on. */}
+        <div className="vhs" aria-hidden="true" />
+        <Sparks />
       </body>
     </html>
   );

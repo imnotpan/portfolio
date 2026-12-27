@@ -1,0 +1,852 @@
+/* Home page.
+   A giant character inside one of Kevin's worlds; then his videos and scenes, one per screen; everything
+   else on a wall without frames; a portal to Adscadia; and a street at night to write to him.
+   Everything is measured in --w, one pixel of the small drawings (see globals.css): letters, shadows and keys. */
+
+:root {
+  --paper: #efe6d0;
+  /* The label face at the size of the drawings, and the reading size. */
+  --label: 400 calc(10 * var(--w)) / 1 var(--pixel);
+  --read: 400 var(--px-s) / 1.35 var(--pixel);
+  --chip: 400 var(--px-s) / 1.1 var(--pixel);
+  --side: max(var(--gutter), calc((100% - 560 * var(--w)) / 2));
+}
+
+@media (min-width: 1700px) and (min-height: 900px) { :root { --read: 400 30px / 1.3 var(--pixel); --chip: 400 30px / 1.1 var(--pixel); } }
+
+:is(.room, .bump, .archive, .night) { -webkit-font-smoothing: none; }
+
+:is(.room-title h1, .archive h2, .night h2) {
+  width: fit-content;
+  font-family: var(--display);
+  font-size: calc(20 * var(--w));
+  text-wrap: wrap;
+}
+
+/* Over pictures of any colour, the small print goes as on TV: white on a black strip, line by line. */
+.cc {
+  padding: calc(1 * var(--w)) calc(3 * var(--w)) calc(2 * var(--w));
+  background: var(--black);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: #fff;
+  font: var(--read);
+  line-height: 1.55;
+}
+
+/* Several lines make one card, like a bump between two shows. */
+p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4 * var(--w)); text-wrap: pretty; }
+.cc a { white-space: nowrap; text-decoration-color: #ff4fa8; text-decoration-thickness: var(--w); text-underline-offset: calc(1.5 * var(--w)); }
+.cc a:hover { color: #ff4fa8; }
+
+.word { display: inline-block; white-space: nowrap; }
+
+/* The words come up one after the other, without bounces; further down the page, as fast as the scroll brings them. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-title h1 .word { animation: come 520ms calc(200ms + var(--i) * 130ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+  @supports (animation-timeline: view()) {
+    :is(.archive h2, .night h2) .word {
+      animation: come 1s linear backwards;
+      animation-timeline: view();
+      animation-range: entry calc(100% + var(--i) * 40%) entry calc(240% + var(--i) * 40%);
+    }
+  }
+}
+
+@keyframes come { from { opacity: 0; translate: 0 calc(8 * var(--w)); } }
+
+/* ------------------------------------------------------------ buttons */
+.key {
+  --face: #efe6d0;
+  --light: #fff9ea;
+  --shade: #a8966f;
+  --out: 0 calc(-1 * var(--w)) 0 var(--black), 0 var(--w) 0 var(--black), var(--w) 0 0 var(--black), calc(-1 * var(--w)) 0 0 var(--black);
+  display: inline-block;
+  padding: calc(4 * var(--w)) calc(6 * var(--w)) calc(5 * var(--w));
+  border: 0;
+  background: var(--face);
+  box-shadow: inset 0 calc(-2 * var(--w)) 0 var(--shade), inset 0 var(--w) 0 var(--light), var(--out);
+  color: var(--black);
+  font: var(--label);
+  text-decoration: none;
+  text-transform: lowercase;
+  -webkit-font-smoothing: none;
+}
+
+.key:hover { --face: #ff4fa8; --light: #ff9ed0; --shade: #a81f66; }
+.key:active { padding: calc(5 * var(--w)) calc(6 * var(--w)) calc(4 * var(--w)); box-shadow: inset 0 var(--w) 0 var(--shade), var(--out); }
+.key-hot { --face: #ff4fa8; --light: #ff9ed0; --shade: #a81f66; }
+.key-hot:hover { --face: #fff; --light: #fff; --shade: #b9aed6; }
+.key-quiet { --face: #3a3260; --light: #6d62a0; --shade: #231c40; color: #efe6d0; }
+.key-quiet:hover { color: var(--black); }
+.key-small { padding: calc(2 * var(--w)) calc(4 * var(--w)) calc(3 * var(--w)); font-size: var(--px-s); }
+
+/* ------------------------------------------------------------ the menu bar */
+/* Over the pictures there is no bar: only the words, each on its strip, like the rest of the small print. */
+.site-header { padding: 0 var(--side); }
+:root:not([data-world]) .site-header { background: none; border-bottom-color: transparent; }
+
+/* In the studio, which has a bar, they keep their places: only the colours change. */
+.site-header :is(.brand, .site-nav > a) { padding: 6px 9px 7px; }
+.site-header :is(.brand-name, .brand-alias, .site-nav > a) { font: var(--chip); opacity: 1; }
+.site-header .site-nav { gap: var(--w); }
+:root:not([data-world]) .site-header :is(.brand, .site-nav > a) { background: var(--black); }
+:root:not([data-world]) .site-header :is(.brand-name, .brand-alias, .site-nav > a) { color: #fff !important; }
+:root:not([data-world]) .site-header .site-nav > a:hover { background: #ff4fa8; color: var(--black) !important; }
+:root:not([data-world]) .site-header .site-nav > .nav-contact { background: #ff4fa8; color: var(--black) !important; }
+:root:not([data-world]) .site-header .site-nav > .nav-contact:hover { background: #fff; }
+
+/* On a phone the name and the menu are a pair: two strips of the same height. */
+@media (max-width: 760px) {
+  .site-header .brand { align-items: center; height: 36px; }
+  .nav-toggle { position: relative; height: 36px; border: 0; }
+  .nav-toggle::after { content: ""; position: absolute; inset: -4px; }
+  :root:not([data-world]) .nav-toggle { background: var(--black); }
+
+  /* And the menu is the one of the other pages: rows for a thumb, not strips. */
+  .site-header .site-nav { gap: 0; }
+  .site-header .site-nav > a { padding: 16px 0 14px; font: 400 var(--px-m) / 1 var(--pixel); }
+  :root:not([data-world]) .site-header .site-nav > a:not(.nav-contact) { background: none; }
+  .site-header .site-nav > .nav-contact { margin-top: 12px; padding: 18px 0 20px; }
+}
+
+/* ------------------------------------------------------------ the character and its world */
+.room {
+  /* Here everything is drawn one step smaller than on the rest of the page, so that there is air around the character. */
+  --w: 2px;
+  --label: 400 calc(10 * var(--w)) / 1 var(--pixel);
+  --read: 400 var(--px-s) / 1.35 var(--pixel);
+  --chip: 400 var(--px-s) / 1.1 var(--pixel);
+  /* The middle of the character. How high its feet are: at least so many pixels of the drawings, for the table, and at
+     least this much of the window, so that its body is in the centre. And how far away the camera is: the rows of the
+     drawing to see over the ground. */
+  --middle: 0.5;
+  --rise: 153;
+  --floor: 0.38;
+  --view: 135;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(190 * var(--w));
+  overflow: hidden;
+  background: #9dc4bd url("/media/worlds/poster.webp") left calc(var(--middle) * 100vw - 720 * var(--w)) bottom calc(max(var(--rise) * var(--w), var(--floor) * 100svh) - 220 * var(--w)) / calc(1440 * var(--w)) auto no-repeat;
+  color: #fff;
+  image-rendering: pixelated;
+}
+
+@media (max-height: 700px) { .room { --rise: 135; } }
+@media (min-width: 1700px) and (min-height: 900px) { .room { --w: 3px; --rise: 139; --floor: 0.4; --view: 125; } }
+@media (min-width: 3000px) and (min-height: 1500px) { .room { --w: 4px; --rise: 137; --view: 125; } }
+
+.room > canvas { position: absolute; left: 0; max-width: none; image-rendering: pixelated; }
+.room-picture { top: 0; }
+.room-table { bottom: 0; touch-action: pan-y; }
+.room:not([data-live]) > canvas { visibility: hidden; }
+
+/* A television with a tube (CRT, in Room.tsx): its lines and its three colours, darker towards the edges, corners that are
+   not square and a brighter band that goes down now and then. It is over the pictures and under the words. */
+.crt {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 72% 76% at 50% 48%, transparent 62%, rgb(6 3 16 / 0.36)),
+    repeating-linear-gradient(transparent 0 var(--w), rgb(6 3 16 / 0.09) 0 calc(2 * var(--w))),
+    repeating-linear-gradient(90deg, rgb(255 40 90 / 0.03) 0 var(--w), rgb(60 255 130 / 0.018) 0 calc(2 * var(--w)), rgb(60 110 255 / 0.033) 0 calc(3 * var(--w)));
+  pointer-events: none;
+}
+
+.crt::after {
+  position: absolute;
+  inset: 0;
+  border: calc(26 * var(--w)) solid transparent;
+  border-image: url("/media/brand/tube.webp") 26 stretch;
+  image-rendering: pixelated;
+  content: "";
+}
+
+.crt::before {
+  position: absolute;
+  top: -40%;
+  right: 0;
+  left: 0;
+  height: 34%;
+  background: linear-gradient(transparent, rgb(226 240 255 / 0.035) 55%, transparent);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) { .crt::before { animation: roll 7s linear infinite; } }
+@keyframes roll { to { translate: 0 420%; } }
+
+.room-title {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bar) + 16 * var(--w));
+  left: var(--side);
+  max-width: calc(210 * var(--w));
+  pointer-events: none;
+}
+
+.room-title h1 { margin-bottom: calc(6 * var(--w)); font-size: calc(30 * var(--w)); }
+/* The name is already in the corner: here only for those who do not see it. */
+.room-me { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.room-links { display: flex; flex-wrap: wrap; gap: calc(6 * var(--w)); margin-top: calc(9 * var(--w)); }
+/* The address itself is the button; where it does not fit, what it is for. */
+.mail-short { display: none; }
+.room-title :is(.key, a) { pointer-events: auto; }
+.room-title .key { margin-left: var(--w); }
+
+/* Under the feet of the character, its name and, under it, everything it does. --under: how far down it starts. */
+.room-who {
+  --under: 14;
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - max(var(--rise) * var(--w), var(--floor) * 100%) + var(--under) * var(--w));
+  left: calc(var(--middle) * 100%);
+  display: grid;
+  width: max-content;
+  justify-items: center;
+  gap: calc(4 * var(--w));
+  translate: -50% 0;
+}
+
+.who-name {
+  padding: calc(1 * var(--w)) calc(4 * var(--w)) calc(2 * var(--w));
+  background: var(--black);
+  color: #fff;
+  font: 400 calc(15 * var(--w)) / 1 var(--display);
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.who-name::before { content: "["; content: "[" / ""; }
+.who-name::after { content: "]"; content: "]" / ""; }
+
+.who-moves { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--w); margin: 0; padding: 0; list-style: none; }
+
+.who-moves button,
+.kinds button {
+  display: block;
+  padding: calc(1 * var(--w)) calc(3 * var(--w)) calc(2 * var(--w));
+  border: 0;
+  background: var(--black);
+  color: #fff;
+  font: var(--chip);
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+:is(.who-moves, .kinds) button:hover { background: #ff4fa8; color: var(--black); }
+:is(.who-moves, .kinds) button[aria-pressed="true"] { background: #d7ff3a; color: var(--black); }
+
+/* The other worlds, as small models of paper: a sky, something that comes out of it and a piece of ground. The one that is
+   on stands higher, with its name. --m: how big a pixel of the models is: they are small also where everything is bigger. */
+.places {
+  --m: 2px;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bar) + 6 * var(--w));
+  right: calc(var(--side) - 2 * var(--w));
+  display: grid;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places button { position: relative; display: block; padding: 0; border: 0; background: none; color: #fff; }
+
+.places i { position: relative; display: block; width: calc(44 * var(--m)); height: calc(56 * var(--m)); }
+
+/* Its three layers: the sky, the thing and the ground. The sky moves with the mouse, and they come apart under it. */
+.places b {
+  position: absolute;
+  inset: 0;
+  background: url("/media/worlds/places.webp") calc(var(--x) * -44 * var(--m)) calc(var(--row, 0) * -56 * var(--m)) / calc(308 * var(--m)) auto no-repeat;
+  image-rendering: pixelated;
+  translate: calc(var(--side-way, 0) * var(--m)) calc(var(--up, 0) * -1 * var(--m));
+}
+
+.places b:nth-child(1) { --side-way: var(--lean, 0); }
+.places b:nth-child(2) { --row: 1; }
+.places b:nth-child(3) { --row: 2; }
+.places button[aria-pressed="true"] b { --up: 3; }
+.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(1) { --up: 5; }
+.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(2) { --up: 7; }
+.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(3) { --up: 3; }
+.places button:active b { --up: 0 !important; }
+
+@media (prefers-reduced-motion: no-preference) { .places b { transition: translate 160ms steps(3); } }
+
+.places span {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 1 * var(--w));
+  left: 50%;
+  padding: calc(1 * var(--w)) calc(3 * var(--w)) calc(2 * var(--w));
+  background: var(--black);
+  font: var(--chip);
+  text-transform: lowercase;
+  translate: -50% 0;
+  visibility: hidden;
+}
+
+.places button:is(:hover, :focus-visible, [aria-pressed="true"]) span { visibility: visible; }
+.places button[aria-pressed="true"] span { background: #d7ff3a; color: var(--black); }
+/* The one that is on also says what the row is for. */
+.places small { display: none; font-size: 1em; }
+.places button[aria-pressed="true"]:not(:hover, :focus-visible) small { display: inline; }
+.places span { white-space: nowrap; }
+.places li:last-child span { right: 0; left: auto; translate: none; }
+.places button:is(:hover, :focus-visible) span { z-index: 2; background: #ff4fa8; color: var(--black); }
+
+/* On a fine screen a pixel can be of one and a half. */
+@media (min-width: 990px) and (max-width: 1699px) and (min-resolution: 2dppx) { .places { --m: 1.5px; } }
+@media (min-width: 990px) and (max-width: 1160px) { .room { --middle: 0.57; } }
+
+/* Where seven in a row would reach the title, two rows. */
+@media (max-width: 1240px) {
+  .places { grid-template-columns: repeat(4, auto); grid-auto-flow: row; row-gap: calc(14 * var(--w)); }
+  .places li:first-child { grid-column-start: 2; }
+}
+
+/* Narrower: the same models with pixels of half the size. */
+@media (max-width: 989px) {
+  .places { --m: calc(var(--w) / 2); }
+}
+
+@media (min-width: 700px) and (max-width: 989px) and (max-height: 900px) {
+  .room { --middle: 0.76; }
+}
+
+/* Standing windows. */
+@media (max-width: 989px) and (min-height: 460px) {
+  .room { --rise: 132; }
+}
+
+@media (min-width: 700px) and (max-width: 989px) and (min-height: 901px) { .room { --floor: 0.3; } }
+
+/* On a phone everything is one column: the words, the character as big as it fits with what it does at its feet, the worlds
+   and the table. What can be touched is all below, near the thumb. */
+@media (max-width: 699px) {
+  .room { --middle: 0.5; --rise: 182; --floor: 0.36; --view: 175; min-height: 560px; padding: calc(var(--bar) + 4 * var(--w)) var(--gutter) 0; }
+  .room-title { position: relative; top: auto; left: auto; max-width: none; }
+  .room-title h1 { margin-bottom: calc(3 * var(--w)); font-size: calc(20 * var(--w)); }
+  .room-links { margin-top: calc(6 * var(--w)); }
+  .mail-long { display: none; }
+  .mail-short { display: inline; }
+  .room-title > p { display: none; }
+  /* What it does goes in as many lines as it takes, two at most, and is big enough for a finger. */
+  .room-who { --under: 10; right: var(--gutter); left: var(--gutter); width: auto; gap: calc(3 * var(--w)); translate: none; }
+  .who-moves button { padding-block: calc(3 * var(--w)) calc(4 * var(--w)); }
+  .places { top: auto; right: var(--gutter); bottom: calc(81 * var(--w)); left: var(--gutter); grid-template-columns: none; grid-auto-flow: column; justify-content: space-between; }
+  .places li:first-child { grid-column-start: auto; }
+  /* No room for names: a line under the one that is on. */
+  .places span { width: 100%; height: var(--w); padding: 0; overflow: hidden; color: transparent !important; }
+}
+
+/* The smallest phones: the character needs that row. */
+@media (max-width: 340px) { .room { --rise: 142 !important; } .places { display: none; } }
+
+@media (max-width: 699px) and (max-height: 740px) {
+  .room { --rise: 173; padding-top: calc(var(--bar) + 2 * var(--w)); }
+  .room-who { --under: 7; gap: calc(2 * var(--w)); }
+  .room-title > p { display: none; }
+  .room-links { margin-top: 0; }
+}
+
+/* A phone on its side: only the title, the character and the table. */
+@media (max-height: 459px) {
+  .room { --middle: 0.5; --rise: 58; --floor: 0.42; --view: 75; min-height: 0; padding: 0; }
+  .places { top: calc(var(--bar) + 6 * var(--w)); right: calc(var(--side) - 2 * var(--w)); bottom: auto; left: auto; grid-template-columns: none; grid-auto-flow: column; }
+  .places li:first-child { grid-column-start: auto; }
+  .room-title { position: absolute; top: calc(var(--bar) + 2 * var(--w)); left: var(--side); max-width: calc(152 * var(--w)); }
+  .room-title h1 { font-size: calc(20 * var(--w)); }
+  .mail-long { display: none; }
+  .mail-short { display: inline; }
+  .room-title > p { display: none; }
+  .room-who, .places span { display: none; }
+}
+
+@media (max-width: 760px) and (max-height: 459px) { .room { --middle: 0.68; } .places { display: none; } }
+
+/* The same shelf in buttons: for the keyboard and screen readers, and on sight where there are no scripts. */
+.shelf { margin: 0; padding: 0; list-style: none; }
+.shelf { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.shelf button { padding: 0; border: 0; background: none; color: #fff; font: 400 var(--px-s) / 1.2 var(--pixel); }
+
+.shelf i {
+  display: block;
+  width: calc(54 * var(--w));
+  height: calc(62 * var(--w));
+  margin: 0 auto calc(2 * var(--w));
+  background: url("/media/stage/flat.webp") calc(var(--x) * -54 * var(--w)) calc(var(--y) * -62 * var(--w)) / calc(540 * var(--w)) auto no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (scripting: none) {
+  .show > .room { position: relative; height: auto; padding-top: 100svh; background-position-y: calc(78svh - 580 * var(--w)); }
+  :is(.room-who, .places) { display: none; }
+  .shelf {
+    position: relative;
+    display: flex;
+    width: auto;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(6 * var(--w)) calc(4 * var(--w));
+    padding: calc(10 * var(--w)) calc(6 * var(--w));
+    clip-path: none;
+    background: #140c26;
+  }
+}
+
+/* ------------------------------------------------------------ one piece per screen */
+/* The first screen stays while the works come over it. */
+.show { position: relative; }
+.show-top { position: absolute; top: 0; }
+.show > .room { position: sticky; top: 0; }
+.works { position: relative; z-index: 3; display: flow-root; }
+/* It begins over the first screen, whose buttons have to be reached through it. */
+.bumps { --zoom: 8; position: relative; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+
+/* One scene turns into the next without an edge. Each piece lasts three screens: in the first one, over the piece before,
+   its picture is already in place, still, and appears from the bottom to the top through a soft front almost half a
+   window tall, while its words come up with the page; the second one is its own; and in the last one the next piece covers
+   it. The last piece goes the same way, over the world that is behind the page. --in: how much of it
+   has arrived; --gone: how much the next one has covered; --out: how much of the last one has left (Bumps.tsx). */
+.bump { position: relative; height: 300svh; margin-top: -200svh; color: #fff; }
+.bump:first-child { margin-top: -100svh; }
+
+.bump-picture {
+  --soft: 45svh;
+  --edge-in: calc(72svh - var(--in, 1) * 117svh);
+  --edge-out: calc(100svh - var(--out, 0) * 145svh);
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* Where they are one over the other: not in narrow windows, see below. */
+@media (min-width: 990px), (min-width: 700px) and (orientation: landscape) {
+  .bump[data-moving="in"] .bump-picture {
+    -webkit-mask-image: linear-gradient(transparent var(--edge-in), #000 calc(var(--edge-in) + var(--soft)));
+    mask-image: linear-gradient(transparent var(--edge-in), #000 calc(var(--edge-in) + var(--soft)));
+  }
+
+  .bump[data-moving="out"] .bump-picture {
+    -webkit-mask-image: linear-gradient(#000 var(--edge-out), transparent calc(var(--edge-out) + var(--soft)));
+    mask-image: linear-gradient(#000 var(--edge-out), transparent calc(var(--edge-out) + var(--soft)));
+  }
+
+  /* What is under a whole picture, or has not arrived, is not there. */
+  .bump[data-covered] .bump-picture { visibility: hidden; }
+  .bump-text { opacity: min(1 - var(--gone, 0) * 3, 1 - var(--out, 0) * 2.2, var(--in, 1) * 4 - 3); }
+
+  @media (prefers-reduced-motion: no-preference) { .bump-picture { translate: 0 calc((1 - var(--in, 1) - var(--out, 0)) * 28svh); } }
+}
+
+/* The words go first and come last. */
+.room > :is(.room-title, .room-who, .places) { opacity: calc(1 - var(--gone, 0) * 2.6); }
+.room[data-covered] { background: none; }
+.room[data-covered] > :is(canvas, .crt) { visibility: hidden; }
+
+@media (scripting: none) {
+  .bump, .bump:first-child { --under: 0px !important; height: 100svh; margin: 0; }
+  .bump[data-covered] .bump-picture { position: absolute; inset: 0; visibility: visible; }
+}
+
+/* 240 x 135, as many whole times bigger as it takes to fill the window (Bumps.tsx). */
+.bump-picture :is(video, img) {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + (0.5 - var(--look, 0.5)) * (240 * var(--zoom) * 1px - 100%));
+  display: block;
+  width: calc(240 * var(--zoom) * 1px);
+  max-width: none;
+  height: calc(135 * var(--zoom) * 1px);
+  image-rendering: pixelated;
+  translate: -50% -50%;
+}
+
+/* --under: what is left of its piece under its own screen. */
+.bump { --under: 100svh; }
+.bump-text { position: absolute; z-index: 1; right: var(--side); bottom: calc(var(--under) + 16 * var(--w)); left: var(--side); display: grid; justify-items: start; gap: calc(4 * var(--w)); pointer-events: none; }
+.bump-text > * { pointer-events: auto; }
+
+.bump-text h3 {
+  color: #fff;
+  font: 400 calc(40 * var(--w)) / 1.05 var(--display);
+  text-transform: lowercase;
+  text-shadow: var(--w) var(--w) 0 var(--edge), calc(2 * var(--w)) calc(2 * var(--w)) 0 var(--edge), calc(3 * var(--w)) calc(3 * var(--w)) 0 var(--edge);
+}
+
+.bump-text h3 a { text-decoration: none; }
+.bump-text h3 a::before { content: "["; content: "[" / ""; }
+.bump-text h3 a::after { content: "]"; content: "]" / ""; }
+.bump-text .key { margin: var(--w); }
+
+/* The button stands beside the line about the work, so the name stays low and leaves the feet of the characters free. */
+@media (min-width: 990px), (min-width: 700px) and (orientation: landscape) {
+  .bump-text { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--w)) calc(3 * var(--w)); }
+  .bump-text { bottom: calc(var(--under) + 10 * var(--w)); }
+  .bump-text h3 { width: 100%; font-size: calc(28 * var(--w)); }
+  .bump-text p { max-width: calc(100% - 80 * var(--w)); }
+}
+/* With more room the line and the button go to the right of the name, and all of it fits under the ground they walk on. */
+@media (min-width: 1240px) {
+  .bump-text { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: calc(3 * var(--w)) calc(7 * var(--w)); }
+  .bump-text h3 { grid-row: 1 / 3; align-self: end; width: auto; font-size: calc(36 * var(--w)); }
+  .bump-text p { align-self: end; max-width: none; }
+}
+
+/* Two shots of the same video, cut like a film. */
+.shots img + img { opacity: 0; animation: shot 8s steps(1) infinite; }
+
+@keyframes shot {
+  0%, 49.9% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+.bumps-title { position: absolute; z-index: 2; top: calc(var(--bar) + 10 * var(--w)); left: var(--side); display: grid; justify-items: start; gap: calc(4 * var(--w)); }
+/* It stands on pictures full of things: on a card, like the texts. */
+.bumps-title h2 { padding: calc(2 * var(--w)) calc(5 * var(--w)) calc(4 * var(--w)) calc(4 * var(--w)); background: var(--black); }
+
+@media (min-width: 1921px) { .bumps { --zoom: 12; } }
+
+@media (max-width: 699px), (max-width: 989px) and (orientation: portrait) {
+  /* The picture on top, wide enough for everybody who is in it, and the words in the black under it, as on a card between two shows. */
+  .bumps { --zoom: 3 !important; --tall: 405px; }
+  .bumps-title { position: relative; top: auto; left: auto; padding: calc(16 * var(--w)) var(--side) calc(9 * var(--w)); background: var(--black); }
+  .bumps-title h2 { padding: 0; }
+  .bump, .bump:first-child { --under: 0px; height: calc(var(--tall) + 82 * var(--w)); margin: 0; }
+  /* No stack here: each picture comes out of the black and goes back into it. */
+  .bump { background: var(--black); }
+  .bump-picture {
+    --front: linear-gradient(transparent, #000 18%, #000 72%, transparent);
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--tall);
+    -webkit-mask-image: var(--front);
+    mask-image: var(--front);
+  }
+  /* The black also comes and goes: over the first screen, and before the wall. */
+  .works::before, .works::after { position: absolute; right: 0; left: 0; height: 30svh; content: ""; pointer-events: none; }
+  .works::before { bottom: 100%; background: linear-gradient(transparent, var(--black)); opacity: calc(var(--gone, 0) * 4); }
+  .works::after { top: 100%; background: linear-gradient(var(--black), transparent); }
+  .bump-picture :is(video, img) { top: 0; translate: -50% 0; }
+  .bump-text { top: calc(var(--tall) - 22 * var(--w)); bottom: auto; }
+  .bump-text h3 { font-size: min(calc(23 * var(--w)), calc((100vw - 2 * var(--side)) / 8.2)); white-space: nowrap; }
+  .bump-text p { text-wrap: balance; }
+}
+
+@media (min-width: 700px) and (max-width: 989px) and (orientation: portrait) {
+  .bumps { --zoom: 5 !important; --tall: 675px; }
+  .bump { height: calc(var(--tall) + 62 * var(--w)) !important; }
+}
+
+@media (max-width: 374px) { .bump { height: calc(var(--tall) + 96 * var(--w)) !important; } }
+
+/* ------------------------------------------------------------ everything else */
+/* It comes over the last piece while that one leaves. */
+@media (scripting: enabled) and (min-width: 990px), (scripting: enabled) and (min-width: 700px) and (orientation: landscape) { .archive { margin-top: -100svh; } }
+.archive { position: relative; z-index: 4; padding: calc(60 * var(--w)) 0 calc(60 * var(--w)); color: #fff; }
+
+.archive-head { margin: 0 var(--side) calc(6 * var(--w)); }
+.archive-now { margin-top: calc(5 * var(--w)); }
+/* What Kevin is working on now: up there where it fits, down here where the character needs the room. */
+@media (min-width: 990px), (min-width: 700px) and (min-height: 800px) { .archive-now { display: none; } }
+@media (max-width: 989px) and (max-height: 799px) { .room-now { display: none; } }
+.kinds { display: flex; flex-wrap: wrap; gap: var(--w); margin: 0 var(--side) calc(6 * var(--w)); }
+
+/* A wall from side to side, cut like the panels of a comic: two pixels of black between pieces. */
+.archive .gallery-grid {
+  --gap: calc(2 * var(--w));
+  border-block: var(--gap) solid var(--black);
+  background: var(--black);
+  --across: 2;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  grid-auto-rows: calc((100vw - (var(--across) - 1) * var(--gap)) / var(--across));
+}
+
+@media (min-width: 700px) { .archive .gallery-grid { --across: 3; } }
+@media (min-width: 1100px) { .archive .gallery-grid { --across: 4; } }
+
+.archive .tile { border: 0; }
+.archive .tile :is(.pixel-art, video) { image-rendering: pixelated; }
+.archive .tile:hover { z-index: 1; outline: calc(2 * var(--w)) solid #d7ff3a; outline-offset: 0; }
+.work-links { display: flex; flex-wrap: wrap; gap: calc(5 * var(--w)) calc(6 * var(--w)); margin: calc(12 * var(--w)) var(--side) 0; }
+
+/* ------------------------------------------------------------ the portal */
+.portal {
+  --ink: #0e0d0e;
+  --blood: #c71041;
+  --acid: #d7ff3a;
+  --anton: var(--font-anton), Impact, sans-serif;
+  position: relative;
+  color: #f2eadb;
+}
+
+.portal-anchor { position: absolute; top: 0; }
+.portal-track { height: 100svh; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* The hole opens behind the last pictures of the wall, while they leave: no empty screens in between. */
+  .archive { padding-bottom: 0; }
+  .portal-track { height: 210vh; margin-top: -40svh; }
+  /* On a phone the last buttons stand in the middle: the hole waits for them to go. */
+  @media (max-width: 699px) { .portal-track { margin-top: -20svh; } }
+  .portal-anchor { top: calc((210vh - 100svh) * 0.8); }
+}
+
+.portal-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+.city { position: absolute; inset: 0; overflow: hidden; background: #c4003e; }
+
+.city i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(608 * var(--w));
+  height: calc(334 * var(--w));
+  margin: calc(-167 * var(--w)) 0 0 calc(-304 * var(--w));
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.city i:first-child { inset: 0; width: auto; height: auto; margin: 0; background-size: cover; }
+/* Under the smoke there is only ink. */
+.city i:last-child::after { position: absolute; top: calc(100% - 2px); right: -100vw; left: -100vw; height: 100vh; background: #0d0d0d; content: ""; }
+
+/* Before it opens there is only the world. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .portal-track[data-beat="shut"] :is(.city, .city-name, .portal-mark, .portal-say) { visibility: hidden; }
+}
+
+.portal-hole { position: absolute; left: 0; max-width: none; image-rendering: pixelated; }
+
+.portal-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(61 * var(--w));
+  max-width: none;
+  height: auto;
+  image-rendering: pixelated;
+  translate: -50% -50%;
+  animation: float 2.4s steps(4) infinite alternate, turn 5.2s steps(1) infinite;
+}
+
+/* It turns a little, and shows its body: the same drawing, one pixel behind the other. */
+@keyframes turn {
+  0%, 100% { filter: drop-shadow(var(--w) 0 0 #0d0d0d) drop-shadow(var(--w) 0 0 #7a0a29) drop-shadow(var(--w) 0 0 #7a0a29) drop-shadow(var(--w) 0 0 #0d0d0d); }
+  25%, 75% { filter: drop-shadow(var(--w) 0 0 #0d0d0d) drop-shadow(var(--w) 0 0 #7a0a29); }
+  37%, 63% { filter: drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29); }
+  50% { filter: drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29) drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d); }
+}
+
+@keyframes float {
+  from { margin-top: calc(-2 * var(--w)); }
+  to { margin-top: calc(2 * var(--w)); }
+}
+
+.portal-track:not([data-beat="hole"]) :is(.portal-mark, .portal-say) { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { :is(.portal-mark, .portal-say) { transition: opacity 420ms, visibility 420ms; } }
+
+.portal-say {
+  position: absolute;
+  top: calc(50% + 46 * var(--w));
+  left: 50%;
+  padding: calc(1 * var(--w)) calc(4 * var(--w));
+  background: #0d0d0d;
+  color: #f2eadb;
+  font: 400 calc(9 * var(--w)) / 1.3 var(--anton);
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.portal .city-name { position: absolute; top: 24%; left: 50%; translate: -50% 0; text-shadow: none; }
+.portal .city-name::before,
+.portal .city-name::after { content: none; }
+.city-name img { width: calc(170 * var(--w)); max-width: none; image-rendering: pixelated; }
+@media (max-width: 356px) { .city-name img { width: 255px; } }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .city-name { clip-path: inset(0 0 100% 0); }
+  .portal-track[data-beat="in"] .city-name { clip-path: inset(0); transition: clip-path 620ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* Its own page inside the page: ink, Anton, and no windows. One row: what it is, and its two games. */
+.studio {
+  --k: max(2px, var(--w) - 1px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px 32px;
+  margin-top: -22svh;
+  background: #0d0d0d;
+  padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) 32px;
+}
+
+.studio-lead { font: 400 clamp(26px, 2.5vw, 54px) / 1.1 var(--anton); text-transform: uppercase; text-wrap: balance; }
+.studio-lead + .slab { margin-top: 22px; }
+
+.slab {
+  display: inline-block;
+  padding: 10px 14px 11px;
+  background: #f2eadb;
+  color: #0d0d0d;
+  font: 400 19px / 1 var(--anton);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.slab:hover { background: var(--blood); color: #fff; }
+.slab-acid { padding: 13px 18px 14px; background: var(--acid); font-size: 24px; }
+
+@media (max-width: 989px) {
+  .studio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-what { grid-column: 1 / -1; }
+}
+
+@media (max-width: 599px) { .studio { grid-template-columns: minmax(0, 1fr); margin-top: -26svh; } }
+
+.game-screen {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow: calc(2 * var(--w)) calc(2 * var(--w)) 0 var(--blood);
+}
+
+.game-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-jere .game-screen::after { position: absolute; inset: 0; background: rgb(13 13 13 / 0.45); content: ""; }
+
+.game-logo {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: calc(169 * var(--k));
+  max-width: none;
+  height: auto;
+  image-rendering: pixelated;
+  translate: -50% -50%;
+}
+
+@media (max-width: 374px) { .game-logo { width: calc(169 * 1.5px); } }
+
+.game-screen:hover::before { position: absolute; z-index: 2; inset: 0; border: calc(2 * var(--w)) solid var(--acid); content: ""; }
+
+.game-foot { display: grid; gap: 8px; margin-top: 20px; }
+/* The buttons of both games on the same line, however long the text is. */
+@media (min-width: 600px) { .game { display: grid; grid-template-rows: auto 1fr; align-self: stretch; } .game-foot { grid-template-rows: auto 1fr auto; } }
+.game-foot h3 { font: 400 clamp(22px, 1.8vw, 36px) / 1.05 var(--anton); text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+.game-foot p { font-size: 1rem; line-height: 1.5; color: #d8cfc0; }
+.game-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+/* The way back: the smoke of the city, upside down, over the sky of the street. */
+.portal-end {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-bottom: calc(-166 * var(--w));
+  pointer-events: none;
+  height: calc(166 * var(--w));
+  margin-top: -1px;
+  background: url("/media/adscadia/city-8.webp") 50% calc(-94 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
+  image-rendering: pixelated;
+  scale: 1 -1;
+}
+
+:root[data-world="adscadia"] { --edge: #0d0d0d; }
+/* The loose tape does not cross the figures of the studio. */
+:root[data-world="adscadia"] .vhs::before { visibility: hidden; }
+
+:root[data-world="adscadia"] .site-header {
+  --ink: #f2eadb;
+  --muted: #b3a99a;
+  --accent: #d7ff3a;
+  background: #0d0d0d;
+  border-bottom-color: #c71041;
+}
+
+:root[data-world="adscadia"] .nav-contact { background: #d7ff3a; color: #0d0d0d; }
+
+/* ------------------------------------------------------------ the street at night */
+.night { position: relative; display: grid; height: 100vh; height: 100svh; min-height: calc(200 * var(--w)); overflow: hidden; align-content: end; background: #084a8b; color: #fff; }
+.night canvas { position: absolute; top: 0; left: 0; max-width: none; image-rendering: pixelated; }
+
+.night-text { position: relative; z-index: 1; max-width: calc(210 * var(--w)); margin: 0 var(--side) calc(24 * var(--w)); }
+.night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(5 * var(--w)); font-size: calc(40 * var(--w)); }
+.night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(7 * var(--w)); margin: calc(9 * var(--w)) var(--w) 0; }
+
+@media (max-width: 699px) {
+  .night { height: 640px; }
+  .night h2 { font-size: min(calc(30 * var(--w)), calc((100vw - 2 * var(--side)) / 6.3)); }
+}
+
+/* The page ends in the dark of the street. */
+main:has(> .night) ~ .site-footer { border-top: 0; background: #0a1026; }
+
+/* ------------------------------------------------------------ the player */
+.player {
+  /* It opens from inside the title, which lets the mouse through to the character. */
+  pointer-events: auto;
+  width: min(94vw, 1200px, 150vh);
+  max-width: none;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+
+.player::backdrop {
+  background: rgb(18 10 20 / 0.84);
+}
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-left: 16px;
+  font-family: var(--pixel);
+  font-size: var(--px-s);
+  line-height: 1;
+  -webkit-font-smoothing: none;
+}
+
+.player-bar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: #ff4fa8;
+  color: var(--black);
+  font: inherit;
+}
+
+.player-choice { display: flex; margin-left: -16px; }
+.player-choice button { background: none; color: #fff; }
+@media (max-width: 480px) { .player-bar { gap: 0; } .player-bar button { padding: 0 10px; white-space: nowrap; } }
+.player-choice button[aria-pressed="true"] { background: #d7ff3a; color: var(--black); }
+.player-bar button:is(:hover, :focus-visible) { background: #fff; color: var(--black); }
+
+.player iframe,
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+

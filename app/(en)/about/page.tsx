@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About Kevin Medina — Pixel Artist & Animator | IMNOTAPAN",
   description:
-    "Chilean pixel artist and animator with a computer engineering background. Music videos with 27M+ combined views and background art for Hayaku! Island of Darkness.",
+    "Chilean pixel artist and animator with a computer engineering background. Music videos with 27M+ combined views, two Steam games in progress and his own studio, Adscadia.",
   type: "profile",
 });
 

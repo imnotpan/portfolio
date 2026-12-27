@@ -20,6 +20,23 @@ export function SiteNav({ label, children }: SiteNavProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // On a phone the bar leaves while one reads down the page, so it never covers the words, and comes back on the way up.
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.min(Math.max(0, window.scrollY), root.scrollHeight - window.innerHeight);
+      if (Math.abs(y - last) < 8 && y > 60) return;
+      root.toggleAttribute("data-reading", y > last && y > 60);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      root.removeAttribute("data-reading");
+    };
+  }, []);
+
   return (
     <>
       <button

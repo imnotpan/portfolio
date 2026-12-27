@@ -1,16 +1,21 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { showcases } from "../data/showcases";
 import { getCaseStudy } from "../data/work";
 import type { Service } from "../data/services";
 import { copy } from "../lib/copy";
 import { getMedia } from "../lib/media";
 import { absoluteUrl, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
+import { Backdrop } from "./Backdrop";
+import { Career } from "./Career";
 import { Footer } from "./Footer";
 import { serviceJsonLd, videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { PixelArt } from "./PixelArt";
+import { Shot } from "./Shot";
 import { SiteHeader } from "./SiteHeader";
 import { VideoFacade } from "./VideoFacade";
+import "../showcase.css";
 
 function youtubeImage(id: string) {
   const entry = getMedia(`youtube/${id}`);
@@ -76,6 +81,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
       />
       <SiteHeader locale={locale} alternatePath={localePath(locale === "en" ? "es" : "en", path)} />
 
+      <Backdrop world="nova" />
       <main id="main" className="case service">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href={`${localePath(locale, "/")}#work`}>← {t.caseStudy.back}</Link>
@@ -129,6 +135,25 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
             </div>
           </dl>
         </div>
+
+        {service.slug === "game-pixel-art" ? (
+          <>
+            {/* The two pages where the work can be seen moving, piece by piece. */}
+            <div className="show-links">
+              {showcases.map((showcase) => (
+                <Link key={showcase.slug} className="shot" href={localePath(locale, `/${showcase.slug}`)}>
+                  {showcase.slug === "boss-and-enemy-sprites" ? (
+                    <Shot hero="boss" world="castle" moves={["attack"]} need={[157, 122]} label={showcase.name[locale]} />
+                  ) : (
+                    <Shot hero="wolf" world="nova" moves={["run"]} need={[157, 122]} label={showcase.name[locale]} />
+                  )}
+                  <h2>{showcase.name[locale]} →</h2>
+                </Link>
+              ))}
+            </div>
+            <Career locale={locale} />
+          </>
+        ) : null}
 
         <section className="case-gallery-wrap" aria-labelledby="stills-title">
           <h2 id="stills-title" className="sr-only">{t.caseStudy.gallery}</h2>

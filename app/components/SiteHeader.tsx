@@ -18,13 +18,14 @@ export function SiteHeader({ locale, alternatePath }: SiteHeaderProps) {
     <header className="site-header">
       <a className="skip-link" href="#main">{t.skip}</a>
       <Link className="brand" href={home}>
-        <span className="brand-name">KEVIN MEDINA</span>
+        <span className="brand-name">[kevin medina]</span>
         <span className="brand-alias">aka IMNOTAPAN</span>
       </Link>
 
       <SiteNav label={locale === "en" ? "Menu" : "Menú"}>
         <Link className="nav-work" href={`${home}#work`}>{t.work}</Link>
-        <Link className="nav-anim" href={`${home}#animation`}>{t.animation}</Link>
+        <Link href={`${home}#characters`}>{t.play}</Link>
+        <Link href={`${home}#adscadia`}>Adscadia</Link>
         <Link href={localePath(locale, "/about")}>{t.about}</Link>
         <Link className="lang-link" href={alternatePath} hrefLang={locale === "en" ? "es" : "en"} lang={locale === "en" ? "es" : "en"}>
           <span aria-hidden="true">{t.languageShort}</span>

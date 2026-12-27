@@ -5,6 +5,7 @@ import { caseStudies, type CaseStudy } from "../data/work";
 import { copy } from "../lib/copy";
 import { getMedia } from "../lib/media";
 import { absoluteUrl, localePath, mailto, pageMetadata, personJsonLd, siteName, type Locale } from "../lib/site";
+import { Backdrop } from "./Backdrop";
 import { Footer } from "./Footer";
 import { videoJsonLd } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
@@ -91,6 +92,7 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
       />
       <SiteHeader locale={locale} alternatePath={localePath(locale === "en" ? "es" : "en", path)} />
 
+      <Backdrop world="nova" />
       <main id="main" className="case">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href={`${localePath(locale, "/")}#work`}>← {t.caseStudy.back}</Link>
@@ -115,7 +117,7 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
 
         <div className="case-hero">
           {study.youtubeId ? (
-            <VideoFacade id={study.youtubeId} title={study.title} playLabel={t.animation.play} image={youtubeImage(study.youtubeId)} eager />
+            <VideoFacade id={study.youtubeId} film={study.film} title={study.title} playLabel={t.animation.play} image={youtubeImage(study.youtubeId)} eager />
           ) : (
             <PixelArt src={study.cover} alt={`${study.title} — ${study.kind[locale]}, ${byline}`} sizes="(max-width: 1180px) 100vw, 1130px" priority />
           )}

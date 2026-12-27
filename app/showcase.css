@@ -1,0 +1,68 @@
+/* The two pages where the art goes from side to side: a boss, tile by tile, and the backgrounds, one after the other. */
+.showcase { padding-top: 104px; overflow-x: clip; }
+.show-in { width: min(100%, 1180px); margin: 0 auto; padding: 0 var(--gutter); }
+.showcase h2.show-title { margin-bottom: 24px; font-size: var(--t-2); }
+.showcase section + section > .show-title { margin-top: clamp(56px, 8vw, 104px); }
+.showcase .show-how { margin-bottom: 6px; font-size: var(--t-2); }
+.showcase .case-body { margin-top: clamp(56px, 8vw, 104px); }
+.showcase .case-facts a { text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+/* Tiles without frames, like the wall of the home. */
+.shots-wall { display: grid; grid-template-columns: repeat(2, 1fr); }
+.shot { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-2); }
+.shot canvas,
+.scenery canvas { position: absolute; top: 0; left: 0; display: block; max-width: none; image-rendering: pixelated; }
+.shots-enemies .shot { aspect-ratio: 1; }
+.shots-enemies .shot:first-child { grid-column: span 2; aspect-ratio: 2; }
+
+.shot figcaption,
+.scenery figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  max-width: 100%;
+  padding: 7px 14px 10px;
+  background: var(--black);
+  color: var(--muted);
+  font-family: var(--pixel);
+  font-size: var(--px-s);
+  line-height: 1.25;
+  -webkit-font-smoothing: none;
+}
+.shot strong { color: #fff; font-weight: 400; }
+
+/* On the page about games, the way to both. */
+.show-links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--w); margin-bottom: clamp(48px, 7vw, 88px); }
+.show-links .shot { text-decoration: none; }
+.show-links h2 { position: absolute; z-index: 1; left: 0; bottom: 0; max-width: 100%; padding: 8px 16px 12px; background: var(--black); color: #fff; font-size: var(--t-2); }
+.show-links .shot:hover h2 { background: #ff4fa8; }
+
+.scenery { position: relative; margin: 0; }
+.scenery-view { position: relative; height: clamp(320px, 68svh, 900px); overflow: hidden; }
+.scenery figcaption { align-items: center; padding: 10px 18px 12px max(var(--gutter), calc((100vw - 1180px) / 2 + var(--gutter))); }
+.scenery h2 { font-size: var(--t-2); }
+.scenery a { color: #fff; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+@media (min-width: 1420px) {
+  .shots-boss { grid-template-columns: repeat(3, 1fr); }
+  .shots-boss .shot { aspect-ratio: 1; }
+}
+@media (min-width: 1100px) { .shots-enemies { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-width: 700px) {
+  .shots-boss { grid-template-columns: 1fr; }
+  .shots-boss .shot { aspect-ratio: 6 / 5; }
+  .shots-enemies .shot:first-child { aspect-ratio: 3 / 2; }
+  .show-links { grid-template-columns: 1fr; }
+  .shot figcaption { padding: 5px 10px 8px; }
+  /* The list of what each one does would cover the small ones: it is still read aloud. */
+  .shots-enemies .shot figcaption span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scenery-view { height: 46svh; }
+  /* Under the picture, so that the ground can be seen. */
+  .scenery figcaption { position: static; padding-block: 12px 18px; }
+}

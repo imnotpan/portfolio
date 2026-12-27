@@ -1,46 +1,4 @@
 {
-  "/characters/BaseWolf.gif": {
-    "src": "/media/characters/basewolf.webp",
-    "width": 688,
-    "height": 516,
-    "nativeWidth": 172,
-    "nativeHeight": 129,
-    "scale": 4,
-    "animated": true,
-    "pixelated": true,
-    "frames": 68,
-    "fps": 13,
-    "poster": "/media/characters/basewolf.poster.webp",
-    "bytes": 78946,
-    "bg": "#9f9f9f",
-    "edge": {
-      "t": "#a3a3a3",
-      "b": "#7b7b7b",
-      "l": "#9a9a9a",
-      "r": "#9a9a9a"
-    }
-  },
-  "/characters/Beams.gif": {
-    "src": "/media/characters/beams.webp",
-    "width": 1032,
-    "height": 774,
-    "nativeWidth": 172,
-    "nativeHeight": 129,
-    "scale": 6,
-    "animated": true,
-    "pixelated": true,
-    "frames": 147,
-    "fps": 13,
-    "poster": "/media/characters/beams.poster.webp",
-    "bytes": 84322,
-    "bg": "#9f9f9f",
-    "edge": {
-      "t": "#a3a3a3",
-      "b": "#7b7a7a",
-      "l": "#9a9a9a",
-      "r": "#9a9a9a"
-    }
-  },
   "/characters/BOSS.gif": {
     "src": "/media/characters/boss.webp",
     "width": 1032,
@@ -243,27 +201,6 @@
       "b": "#79a43d",
       "l": "#83a736",
       "r": "#8daa31"
-    }
-  },
-  "/characters/Judge.gif": {
-    "src": "/media/characters/judge.webp",
-    "width": 1032,
-    "height": 774,
-    "nativeWidth": 172,
-    "nativeHeight": 129,
-    "scale": 6,
-    "animated": true,
-    "pixelated": true,
-    "frames": 18,
-    "fps": 13,
-    "poster": "/media/characters/judge.poster.webp",
-    "bytes": 16814,
-    "bg": "#9f9f9f",
-    "edge": {
-      "t": "#a3a3a3",
-      "b": "#7b7b7b",
-      "l": "#959595",
-      "r": "#959595"
     }
   },
   "/characters/KNIGHT.gif": {
@@ -567,78 +504,6 @@
       "r": "#254967"
     }
   },
-  "/images/static/img/Environment/environment-preview-01.png": {
-    "src": "/media/environment/environment-preview-01.webp",
-    "width": 960,
-    "height": 600,
-    "nativeWidth": 320,
-    "nativeHeight": 200,
-    "scale": 3,
-    "animated": false,
-    "pixelated": true,
-    "bytes": 6520,
-    "bg": "#e45c10",
-    "edge": {
-      "t": "#9c410e",
-      "b": "#2f110e",
-      "l": "#af4b27",
-      "r": "#131919"
-    }
-  },
-  "/images/static/img/Environment/environment-preview-02.png": {
-    "src": "/media/environment/environment-preview-02.webp",
-    "width": 1088,
-    "height": 668,
-    "nativeWidth": 272,
-    "nativeHeight": 167,
-    "scale": 4,
-    "animated": false,
-    "pixelated": true,
-    "bytes": 4414,
-    "bg": "#1f1f1f",
-    "edge": {
-      "t": "#2f3682",
-      "b": "#2f2116",
-      "l": "#232142",
-      "r": "#3c248e"
-    }
-  },
-  "/images/static/img/Environment/hayaku_1.png": {
-    "src": "/media/environment/hayaku-1.webp",
-    "width": 960,
-    "height": 600,
-    "nativeWidth": 320,
-    "nativeHeight": 200,
-    "scale": 3,
-    "animated": false,
-    "pixelated": true,
-    "bytes": 6520,
-    "bg": "#e45c10",
-    "edge": {
-      "t": "#9c410e",
-      "b": "#2f110e",
-      "l": "#af4b27",
-      "r": "#131919"
-    }
-  },
-  "/images/static/img/Environment/hayaku_2.png": {
-    "src": "/media/environment/hayaku-2.webp",
-    "width": 1088,
-    "height": 668,
-    "nativeWidth": 272,
-    "nativeHeight": 167,
-    "scale": 4,
-    "animated": false,
-    "pixelated": true,
-    "bytes": 4414,
-    "bg": "#1f1f1f",
-    "edge": {
-      "t": "#2f3682",
-      "b": "#2f2116",
-      "l": "#232142",
-      "r": "#3c248e"
-    }
-  },
   "/images/static/img/Environment/Nova_Beach_Background.png": {
     "src": "/media/environment/nova-beach-background.webp",
     "width": 960,
@@ -763,6 +628,24 @@
       "r": "#0d366a"
     }
   },
+  "/images/static/img/Mockups/CELTIC - ZELDA LIKE.png": {
+    "src": "/media/mockups/celtic-zelda-like.webp",
+    "width": 960,
+    "height": 720,
+    "nativeWidth": 240,
+    "nativeHeight": 180,
+    "scale": 4,
+    "animated": false,
+    "pixelated": true,
+    "bytes": 6078,
+    "bg": "#385f5a",
+    "edge": {
+      "t": "#385f5a",
+      "b": "#385f5a",
+      "l": "#457451",
+      "r": "#537e53"
+    }
+  },
   "/images/static/img/Mockups/Castle_Mockup.png": {
     "src": "/media/mockups/castle-mockup.webp",
     "width": 1202,
@@ -780,24 +663,6 @@
       "b": "#191919",
       "l": "#172927",
       "r": "#0c1f1d"
-    }
-  },
-  "/images/static/img/Mockups/CELTIC - ZELDA LIKE.png": {
-    "src": "/media/mockups/celtic-zelda-like.webp",
-    "width": 960,
-    "height": 720,
-    "nativeWidth": 240,
-    "nativeHeight": 180,
-    "scale": 4,
-    "animated": false,
-    "pixelated": true,
-    "bytes": 6078,
-    "bg": "#385f5a",
-    "edge": {
-      "t": "#385f5a",
-      "b": "#385f5a",
-      "l": "#457451",
-      "r": "#537e53"
     }
   },
   "/images/static/img/Mockups/Mockup-UFOGRAB copy.png": {
@@ -2077,21 +1942,6 @@
       "r": "#6d8d97"
     }
   },
-  "/images/static/img/Environment/pixel-parallax-pan-right-3x.gif": {
-    "src": "/media/environment/pixel-parallax-pan-right-3x.mp4",
-    "webm": "/media/environment/pixel-parallax-pan-right-3x.webm",
-    "poster": "/media/environment/pixel-parallax-pan-right-3x.poster.webp",
-    "width": 960,
-    "height": 600,
-    "nativeWidth": 320,
-    "nativeHeight": 200,
-    "scale": 3,
-    "animated": true,
-    "pixelated": true,
-    "video": true,
-    "bytes": 173463,
-    "bg": "#f87858"
-  },
   "/images/static/img/Environment/pixel-parallax-pan-right-2x.gif": {
     "src": "/media/environment/pixel-parallax-pan-right-2x.mp4",
     "webm": "/media/environment/pixel-parallax-pan-right-2x.webm",
@@ -2140,6 +1990,132 @@
       "l": "#79928e",
       "r": "#72908e"
     }
+  },
+  "loops/knight": {
+    "src": "/media/loops/knight.webp",
+    "poster": "/media/loops/knight.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 95,
+    "bytes": 124288,
+    "bg": "#1c1119"
+  },
+  "loops/goblin": {
+    "src": "/media/loops/goblin.webp",
+    "poster": "/media/loops/goblin.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 81,
+    "bytes": 82564,
+    "bg": "#1c1119"
+  },
+  "loops/goblin-king": {
+    "src": "/media/loops/goblin-king.webp",
+    "poster": "/media/loops/goblin-king.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 86,
+    "bytes": 118838,
+    "bg": "#1c1119"
+  },
+  "loops/orc": {
+    "src": "/media/loops/orc.webp",
+    "poster": "/media/loops/orc.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 77,
+    "bytes": 116526,
+    "bg": "#171825"
+  },
+  "loops/gunner": {
+    "src": "/media/loops/gunner.webp",
+    "poster": "/media/loops/gunner.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 138,
+    "bytes": 164626,
+    "bg": "#88bebe"
+  },
+  "loops/bouncer": {
+    "src": "/media/loops/bouncer.webp",
+    "poster": "/media/loops/bouncer.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 53,
+    "bytes": 34482,
+    "bg": "#88bebe"
+  },
+  "loops/engineer": {
+    "src": "/media/loops/engineer.webp",
+    "poster": "/media/loops/engineer.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 130,
+    "bytes": 50520,
+    "bg": "#5a6f9e"
+  },
+  "loops/wolf": {
+    "src": "/media/loops/wolf.webp",
+    "poster": "/media/loops/wolf.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 68,
+    "bytes": 43080,
+    "bg": "#fdd094"
+  },
+  "loops/judge": {
+    "src": "/media/loops/judge.webp",
+    "poster": "/media/loops/judge.poster.webp",
+    "width": 1032,
+    "height": 774,
+    "nativeWidth": 172,
+    "nativeHeight": 129,
+    "scale": 6,
+    "animated": true,
+    "pixelated": true,
+    "frames": 18,
+    "bytes": 8638,
+    "bg": "#5fa3a0"
   },
   "youtube/oE2rfyhIsuk": {
     "src": "/media/youtube/oE2rfyhIsuk.webp",
