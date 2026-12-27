@@ -7,6 +7,8 @@ export const siteName = "IMNOTAPAN";
 export const artistName = "Kevin Medina";
 export const contactEmail = "contact@imnotapan.com";
 export const discordUser = "el__pan";
+/** Discord only links to a user by number. It asks for a login first and then shows the profile, or opens the app. */
+export const discordUrl = "https://discord.com/users/533123258900283394";
 /** Opens a chat with him, not his profile. */
 export const instagramChatUrl = "https://ig.me/m/imnotapan";
 /**

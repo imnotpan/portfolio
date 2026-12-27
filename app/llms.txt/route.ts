@@ -3,7 +3,7 @@ import { faq } from "../lib/faq";
 import { services } from "../data/services";
 import { backgrounds, showcases } from "../data/showcases";
 import { caseStudies } from "../data/work";
-import { absoluteUrl, artistName, contactEmail, discordUser, localePath, personJsonLd, siteName, socialLinks } from "../lib/site";
+import { absoluteUrl, artistName, contactEmail, discordUrl, discordUser, localePath, personJsonLd, siteName, socialLinks } from "../lib/site";
 
 export const dynamic = "force-static";
 
@@ -31,7 +31,7 @@ export function GET() {
     "- Film: pixel art intro for the digital film “Que Mierda es Esto” by Rodi Garrido, covered by CNN Chile, La Cuarta and AS Chile.",
     "- Deliverables: engine-ready sprite sheets, layered .aseprite / .png, and GIF or MP4 in 16:9, 9:16 and 1:1. Usage rights agreed in every brief.",
     "- Main tool: Aseprite.",
-    `- Contact: ${contactEmail}, or ${discordUser} on Discord. Two lines and a reference are enough to start.`,
+    `- Contact: ${contactEmail}, or ${discordUser} on Discord (${discordUrl}). Two lines and a reference are enough to start.`,
     "",
     "## Common questions",
     "",

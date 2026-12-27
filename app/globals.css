@@ -1254,6 +1254,8 @@ p {
   text-decoration: none;
 }
 
+.footer-discord { margin: 10px 0 0; }
+
 .footer-links {
   display: flex;
   flex-direction: column;

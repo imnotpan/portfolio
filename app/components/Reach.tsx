@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy } from "../lib/copy";
-import { contactEmail, discordUser, instagramChatUrl, type Locale } from "../lib/site";
+import { contactEmail, discordUrl, discordUser, instagramChatUrl, type Locale } from "../lib/site";
 
 /** Copies a text and says so for two seconds. */
 function useCopy(text: string) {
@@ -48,14 +48,14 @@ export function DiscordName() {
   return discordUser.split(/(_+)/).map((part, i) => (part.startsWith("_") ? <span key={i} className="low">{part}</span> : part));
 }
 
-/** Discord has no address for a user name: it is copied, to be pasted in "Add friend". */
+/** Opens his profile and copies the name too: without a session, Discord shows a login page that does not say whose profile it was. */
 export function DiscordKey({ locale, className }: { locale: Locale; className: string }) {
   const t = copy[locale].contact;
   const [copied, take] = useCopy(discordUser);
   return (
-    <button type="button" className={className} title={t.discordHint} onClick={() => void take()}>
+    <a className={className} href={discordUrl} target="_blank" rel="noopener noreferrer" title={t.discordHint} onClick={() => void take()}>
       <Label copied={copied} done={t.discordCopied}>Discord: <DiscordName /></Label>
-    </button>
+    </a>
   );
 }
 
