@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { drawFigure, ENTER, LOOPS, missing, MOVES, PACE, type Hero } from "../lib/stage";
+import { drawFigure, ENTER, LOOPS, missing, MOVES, PACE, sheetOf, type Hero } from "../lib/stage";
 import { loadImage } from "../lib/sprites";
 import { World, type WorldId } from "../lib/world";
 
@@ -105,7 +105,7 @@ export function Shot({ hero, moves, world: place, label, need: [wide, high], alo
 
     const watch = new IntersectionObserver(([entry]) => (seen = entry.isIntersecting), { rootMargin: "80px" });
     const size = new ResizeObserver(measure);
-    Promise.all([loadImage(`/media/cards/${hero}-moves.webp`), World.load(place)])
+    Promise.all([loadImage(sheetOf(hero)), World.load(place)])
       .then(([figure, scenery]) => {
         if (gone) return;
         [sheet, world] = [figure, scenery];

@@ -1,5 +1,5 @@
 import data from "../data/worlds.json";
-import { loadImage } from "./sprites";
+import { loadImage, stamp } from "./sprites";
 
 export type WorldId = keyof typeof data;
 
@@ -54,7 +54,7 @@ export class World {
   readonly plan: Plan;
 
   static async load(id: WorldId) {
-    return new World(id, await loadImage(`/media/worlds/${id}.webp`));
+    return new World(id, await loadImage(`/media/worlds/${id}.webp${stamp(PLANS[id])}`));
   }
 
   /** The sky, each strip of the back, the floor, and each strip of the front. */

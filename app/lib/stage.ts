@@ -1,6 +1,6 @@
 import moveData from "../data/moves.json";
 import data from "../data/stage.json";
-import { loadImage } from "./sprites";
+import { loadImage, stamp } from "./sprites";
 import { luck, snow, World, type Climb, type WorldId } from "./world";
 
 export type Hero = keyof typeof moveData;
@@ -10,6 +10,7 @@ export type Cast = { id: Hero; anims: string[]; anim: string } | null;
 type Moves = { frames: number[][]; anims: Record<string, number[][]> };
 export const MOVES = moveData as unknown as Record<Hero, Moves>;
 export const ORDER = data.order as Hero[];
+export const sheetOf = (id: Hero) => `/media/cards/${id}-moves.webp${stamp(MOVES[id].frames)}`;
 /** What goes round: it plays for about two seconds. The rest is seen once, or twice when it is short. */
 export const LOOPS = new Set(["idle", "run", "walk"]);
 /** When they run the world goes by: pixels per second. */
@@ -102,7 +103,7 @@ export class Scene {
   /** A cartridge has gone in: its character appears, in the world that has been chosen or in its own. */
   async show(id: Hero, byHand: boolean) {
     const mine = ++this.ticket;
-    const [sheet, world] = await Promise.all([loadImage(`/media/cards/${id}-moves.webp`), World.load(this.chosen ?? HOME[id])]);
+    const [sheet, world] = await Promise.all([loadImage(sheetOf(id)), World.load(this.chosen ?? HOME[id])]);
     if (mine !== this.ticket) return;
     const anims = Object.keys(MOVES[id].anims);
     this.change(world, () => {
