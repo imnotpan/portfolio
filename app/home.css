@@ -782,18 +782,31 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 :root[data-world="adscadia"] .nav-contact { background: #d7ff3a; color: #0d0d0d; }
 
 /* ------------------------------------------------------------ the street at night */
-.night { position: relative; display: grid; height: 100vh; height: 100svh; min-height: calc(200 * var(--w)); overflow: hidden; align-content: end; background: #084a8b; color: #fff; }
+/* --street is a pixel of the street, and of the title over it. The drawing has 135 rows: the section is as tall as it is. */
+.night { --street: 4px; position: relative; display: grid; min-height: calc(135 * var(--street)); overflow: hidden; align-content: end; background: #084a8b; color: #fff; }
 .night canvas { position: absolute; top: 0; left: 0; max-width: none; image-rendering: pixelated; }
 
-.night-text { position: relative; z-index: 1; max-width: calc(210 * var(--w)); margin: 0 var(--side) calc(24 * var(--w)); }
-.night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(5 * var(--w)); font-size: calc(40 * var(--w)); }
-.night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(7 * var(--w)); margin: calc(9 * var(--w)) var(--w) 0; }
+.night-text { position: relative; z-index: 1; max-width: calc(190 * var(--w)); margin: 0 var(--side) calc(20 * var(--w)); }
+.night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(4 * var(--w)); font-size: calc(20 * var(--street)); }
+.night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(5 * var(--w)); margin: calc(7 * var(--w)) var(--w) 0; }
+
+/* In the middle of the hole that the portal leaves: at the side, its red edge would cover the title. */
+@media (min-width: 700px) {
+  .night-text { display: grid; justify-items: center; justify-self: center; margin-inline: 0; text-align: center; }
+  .night-text .cc { text-wrap: balance; }
+  .night-keys { justify-content: center; }
+}
+@media (min-width: 1700px) and (min-height: 900px) { .night { --street: 5px; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .night { --street: 6px; } }
+@media (min-width: 700px) and (min-height: 560px) {
+  .night-keys .key { padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4 * var(--w)); font-size: calc(10 * (var(--w) - 1px)); }
+  .night-keys .key:active { padding: calc(4 * var(--w)) calc(5 * var(--w)) calc(3 * var(--w)); }
+}
 
 /* The three of them in one row, wider than the text. */
 @media (min-width: 900px) { .night-keys { width: max-content; } }
 
 @media (max-width: 699px) {
-  .night { height: 640px; }
   .night h2 { font-size: min(calc(30 * var(--w)), calc((100vw - 2 * var(--side)) / 6.3)); }
 }
 

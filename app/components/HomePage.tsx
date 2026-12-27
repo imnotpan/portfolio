@@ -242,7 +242,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Night />
           <div className="night-text">
             <h2 id="contact-title"><BigText>{h.contact.title}</BigText></h2>
-            <p className="cc">{h.contact.lead} {h.contact.formats}</p>
+            <p className="cc">{h.contact.lead}</p>
             <p className="night-keys">
               <MailKey locale={locale} className="key key-hot" href={mailto(t.contact.subject, t.contact.body)} />
               <DiscordKey locale={locale} className="key" />
