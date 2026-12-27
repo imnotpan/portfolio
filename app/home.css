@@ -80,6 +80,8 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .key-hot:hover { --face: #fff; --light: #fff; --shade: #b9aed6; }
 .key-quiet { --face: #3a3260; --light: #6d62a0; --shade: #231c40; color: #efe6d0; }
 .key-quiet:hover { color: var(--black); }
+.key.discord { --face: #5f4fd8; --light: #9d90ff; --shade: #3a2d96; display: inline-flex; align-items: center; gap: 0.6em; color: #fff9ea; }
+.key.discord:hover { --face: #7261ec; --light: #b9afff; --shade: #4a3bb4; }
 .key-small { padding: calc(2 * var(--w)) calc(4 * var(--w)) calc(3 * var(--w)); font-size: var(--px-s); }
 
 /* ------------------------------------------------------------ the menu bar */

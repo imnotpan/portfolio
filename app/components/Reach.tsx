@@ -53,7 +53,8 @@ export function DiscordKey({ locale, className }: { locale: Locale; className: s
   const t = copy[locale].contact;
   const [copied, take] = useCopy(discordUser);
   return (
-    <a className={className} href={discordUrl} target="_blank" rel="noopener noreferrer" title={t.discordHint} onClick={() => void take()}>
+    <a className={`${className} discord`} href={discordUrl} target="_blank" rel="noopener noreferrer" title={t.discordHint} onClick={() => void take()}>
+      <span className="discord-mark" aria-hidden="true" />
       <Label copied={copied} done={t.discordCopied}>Discord: <DiscordName /></Label>
     </a>
   );

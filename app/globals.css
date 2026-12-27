@@ -230,6 +230,18 @@ p {
 .swap > [data-hidden] { visibility: hidden; }
 .low { letter-spacing: 0.125em; }
 
+/* One pixel of the mark is one of the letters, that are ten to the em. It does not make the button taller. */
+.discord { white-space: nowrap; }
+.discord-mark {
+  display: inline-block;
+  flex: none;
+  width: 1.6em;
+  height: 1.2em;
+  margin: -0.2em 0;
+  background: url("/media/brand/discord.webp") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -263,6 +275,12 @@ p {
 .button:active {
   transform: translateY(2px);
 }
+
+.button.discord { --button-bg: #5f4fd8; --button-fg: #fff9ea; outline: 0; }
+.button.discord:hover { --button-bg: #7261ec; }
+
+/* The three ways to write fit on one row. */
+.card-actions .button { padding-inline: 16px; }
 
 .button-primary {
   --button-bg: var(--ink);
