@@ -14,14 +14,13 @@ type LoopVideoProps = {
   eager?: boolean;
 };
 
-/** Muted looping clip that only downloads and plays while on screen. */
+/** Muted looping clip that only downloads and plays while on screen. Also with reduced motion: the animation is the work itself, and it stays in its frame. */
 export function LoopVideo({ mp4, webm, poster, label, width, height, className, eager = false }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let loaded = false;
     // The hero clip waits until the page has loaded so it never competes with
     // fonts, scripts or the poster (the LCP candidate) for bandwidth.
@@ -29,7 +28,7 @@ export function LoopVideo({ mp4, webm, poster, label, width, height, className, 
     let visible = false;
 
     const start = () => {
-      if (reduceMotion.matches || !ready || !visible) return;
+      if (!ready || !visible) return;
       if (!loaded) {
         loaded = true;
         video.preload = "auto";

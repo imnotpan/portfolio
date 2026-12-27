@@ -113,12 +113,14 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
 
   // The wall goes from side to side of the window: every pixel piece takes the whole zoom that suits its tile.
   useEffect(() => {
-    const all = [...grid.current!.querySelectorAll<HTMLElement>(".tile")].filter((tile) => tile.dataset.category === filter);
+    // Kept, because on the way to another page it is measured once more when the ref is already empty.
+    const wall = grid.current!;
+    const all = [...wall.querySelectorAll<HTMLElement>(".tile")].filter((tile) => tile.dataset.category === filter);
     const tiles = all.filter((tile) => tile.classList.contains("tile-px"));
     const fit = () => {
       // Row by row, each piece in the first row where it fits; what a row has left over goes to its narrowest pieces.
       for (const tile of all) tile.style.gridArea = "";
-      const across = getComputedStyle(grid.current!).gridTemplateColumns.split(" ").length;
+      const across = getComputedStyle(wall).gridTemplateColumns.split(" ").length;
       const rows: { tile: HTMLElement; span: number; own: number }[][] = [];
       const taken = (row: { span: number }[]) => row.reduce((sum, { span }) => sum + span, 0);
       for (const tile of all) {
@@ -144,7 +146,7 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
       }
     };
     const size = new ResizeObserver(fit);
-    size.observe(grid.current!);
+    size.observe(wall);
     return () => size.disconnect();
   }, [filter]);
 

@@ -17,8 +17,8 @@ type PixelArtProps = {
 
 /**
  * Renders artwork from the media manifest. Pixel-perfect pieces ship at their
- * native resolution and are scaled up by CSS with nearest-neighbour sampling;
- * animations fall back to their first frame when reduced motion is requested.
+ * native resolution and are scaled up by CSS with nearest-neighbour sampling.
+ * Animations play also with reduced motion: they are the work itself.
  */
 export function PixelArt({ src, alt, className = "", variant = "full", sizes = "100vw", priority = false, eager = false }: PixelArtProps) {
   const entry = getMedia(src);
@@ -42,7 +42,7 @@ export function PixelArt({ src, alt, className = "", variant = "full", sizes = "
   const file = variant === "thumb" && entry.thumb ? entry.thumb : entry.src;
   // Lossy pieces carry a 760px rendition: let the browser pick per layout.
   const srcSet = variant === "full" && entry.thumb ? `${entry.thumb} 760w, ${entry.src} ${entry.width}w` : undefined;
-  const image = (
+  return (
     // Plain <img>: the site is a static export and the files are pre-optimised.
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -57,14 +57,5 @@ export function PixelArt({ src, alt, className = "", variant = "full", sizes = "
       decoding={priority ? "sync" : "async"}
       fetchPriority={priority ? "high" : undefined}
     />
-  );
-
-  if (!entry.animated || !entry.poster) return image;
-
-  return (
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcSet={entry.poster} />
-      {image}
-    </picture>
   );
 }

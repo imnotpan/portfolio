@@ -509,6 +509,8 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 
 /* Two shots of the same video, cut like a film. */
 .shots img + img { opacity: 0; animation: shot 8s steps(1) infinite; }
+/* A cut is not a movement: it stays with reduced motion, where globals.css stops the rest. */
+@media (prefers-reduced-motion: reduce) { .shots img + img { animation-duration: 8s !important; animation-iteration-count: infinite !important; } }
 
 @keyframes shot {
   0%, 49.9% { opacity: 0; }

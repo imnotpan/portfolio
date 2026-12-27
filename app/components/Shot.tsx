@@ -21,7 +21,7 @@ type ShotProps = {
 /** Milliseconds that somebody stays down before coming back. */
 const DOWN = 1100;
 
-/** One character in one of the worlds, doing one thing over and over, as on the home but in a tile of a wall. */
+/** One character in one of the worlds, doing one thing over and over, as on the home but in a tile of a wall. With reduced motion the world stands still. */
 export function Shot({ hero, moves, world: place, label, need: [wide, high], along = 0 }: ShotProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -71,7 +71,7 @@ export function Shot({ hero, moves, world: place, label, need: [wide, high], alo
       if (down > 0) {
         down -= dt;
         if (down <= 0) {
-          body = 0;
+          body = still ? 1 : 0;
           start(turn + 1);
         }
         return;
@@ -97,8 +97,8 @@ export function Shot({ hero, moves, world: place, label, need: [wide, high], alo
       last = now;
       if (!world) return;
       advance(dt);
-      pace += ((body < 0.8 ? 0 : PACE[script[turn]] ?? 0) - pace) * (1 - Math.exp(-dt / 110));
-      world.time += dt;
+      pace += ((still || body < 0.8 ? 0 : PACE[script[turn]] ?? 0) - pace) * (1 - Math.exp(-dt / 110));
+      if (!still) world.time += dt;
       world.run += (pace * dt) / 1000;
       paint();
     };
@@ -112,16 +112,10 @@ export function Shot({ hero, moves, world: place, label, need: [wide, high], alo
         world.held = true;
         world.run = along;
         start(0);
-        if (still) {
-          // The moment that tells the most: the one where it reaches the furthest.
-          turn = script.length - 1;
-          const steps = anims[script[turn]];
-          step = steps.reduce((best, [at], n) => (frames[at][2] > frames[steps[best][0]][2] ? n : best), 0);
-        }
         size.observe(box);
         watch.observe(box);
         measure();
-        if (!still) frame = requestAnimationFrame(loop);
+        frame = requestAnimationFrame(loop);
       })
       .catch(() => {});
     return () => {
