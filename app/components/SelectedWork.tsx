@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { getCaseStudy } from "../data/work";
 import { homeCopy } from "../lib/homeCopy";
 import { localePath, type Locale } from "../lib/site";
@@ -23,6 +23,9 @@ const pieces: Piece[] = [
 /** "Level mockup, enemies, tileset": only the first word keeps its capital, unless it is an acronym. */
 const list = (items: string[]) => items.map((item, i) => (i && !/^[A-Z]{2}/.test(item) ? item[0].toLowerCase() + item.slice(1) : item)).join(", ").replace(/ (&|y) /g, " $1\u00a0");
 
+/** What a phone leaves out: there the line stands beside the button, in two short rows (home.css). */
+const Wide = ({ children }: { children: ReactNode }) => <span className="wide">{children}</span>;
+
 export function SelectedWork({ locale }: { locale: Locale }) {
   const h = homeCopy[locale];
 
@@ -36,6 +39,8 @@ export function SelectedWork({ locale }: { locale: Locale }) {
           const study = getCaseStudy(piece.slug)!;
           const [name, by] = study.title.split(" — ");
           const href = localePath(locale, `/work/${study.slug}`);
+          // "26M+ views" and " on YouTube".
+          const views = study.stat && /^\d/.test(study.stat.value) ? `${study.stat.value} ${study.stat.label[locale]}`.split(/(?= (?:on|en) YouTube)/) : null;
           return (
             <li className="bump" data-covered="" key={piece.slug} style={{ "--look": piece.look ?? 0.5 } as CSSProperties}>
               <Link className="bump-picture" href={href} prefetch={false} aria-label={name} tabIndex={-1}>
@@ -54,9 +59,9 @@ export function SelectedWork({ locale }: { locale: Locale }) {
                 <h3><Link href={href} prefetch={false}>{name}</Link></h3>
                 <p>
                   <span className="cc">
-                    {by ? `${by}. ` : null}
-                    {study.kind[locale].split(" · ")[0]}
-                    {study.stat ? `${/^\d/.test(study.stat.value) ? ", " : ". "}${study.stat.value} ${study.stat.label[locale]}` : `. ${list(study.deliverables[locale])}`}
+                    {by ? <span>{by}<Wide>. </Wide></span> : null}
+                    <span className={views ? "wide" : undefined}>{study.kind[locale].split(" · ")[0]}</span>
+                    {views ? <span><Wide>, </Wide>{views[0]}<Wide>{views[1]}</Wide></span> : <Wide>. {study.stat ? `${study.stat.value} ${study.stat.label[locale]}` : list(study.deliverables[locale])}</Wide>}
                   </span>
                 </p>
                 {study.youtubeId ? (

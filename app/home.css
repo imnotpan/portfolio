@@ -550,7 +550,7 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   .bumps { --zoom: 3 !important; --tall: 405px; }
   .bumps-title { position: relative; top: auto; left: auto; padding: calc(16 * var(--w)) var(--side) calc(9 * var(--w)); background: var(--black); }
   .bumps-title h2 { padding: 0; }
-  .bump, .bump:first-child { height: calc(var(--tall) + 87 * var(--w)); margin: 0; }
+  .bump, .bump:first-child { height: calc(var(--tall) + 42 * var(--w)); margin: 0; }
   /* No stack here: each picture comes out of the black and goes back into it. */
   .bump { background: var(--black); }
   .bump-picture {
@@ -566,20 +566,24 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   .works::before { bottom: 100%; background: linear-gradient(transparent, var(--black)); opacity: calc(var(--gone, 0) * 4); }
   .works::after { top: 100%; background: linear-gradient(var(--black), transparent); }
   .bump-picture :is(video, img) { top: 0; translate: -50% 0; }
-  .bump-text { position: absolute; z-index: 1; top: calc(var(--tall) - 22 * var(--w)); right: var(--side); left: var(--side); display: grid; justify-items: start; gap: calc(4 * var(--w)); }
-  .bump-text h3 { font-size: min(calc(23 * var(--w)), calc((100vw - 2 * var(--side)) / 8.2)); white-space: nowrap; }
-  .bump-text p { text-wrap: balance; }
-  /* On the black neither the strip nor the edge of the key is seen: all three begin on one line. */
-  .bump-text .cc { padding-inline: 0; }
-  .bump-text .key { margin-left: 0; }
+  /* The name on the feet of the picture and, in one row under it, the button and two short lines: no paragraph on black. */
+  .bump-text { position: absolute; z-index: 1; top: calc(var(--tall) - 22 * var(--w)); right: var(--side); left: var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(6 * var(--w)); }
+  .bump-text h3 { width: 100%; font-size: min(calc(23 * var(--w)), calc((100vw - 2 * var(--side)) / 8.2)); white-space: nowrap; }
+  .bump-text p { flex: 1 1 0; order: 1; text-wrap: balance; }
+  /* On the black neither the strip nor the edge of the key is seen: name and key begin on one line. */
+  .bump-text .cc { display: block; padding: 0; background: none; line-height: 1.25; }
+  .bump-text .key { flex: none; margin-left: 0; }
+}
+
+@media (max-width: 699px) {
+  .bump-text .wide { display: none; }
+  .bump-text .cc > span:not(.wide) { display: block; }
 }
 
 @media (min-width: 700px) and (max-width: 989px) and (orientation: portrait) {
   .bumps { --zoom: 5 !important; --tall: 675px; }
-  .bump { height: calc(var(--tall) + 70 * var(--w)) !important; }
+  .bump { height: calc(var(--tall) + 44 * var(--w)) !important; }
 }
-
-@media (max-width: 374px) { .bump { height: calc(var(--tall) + 101 * var(--w)) !important; } }
 
 /* ------------------------------------------------------------ everything else */
 /* It comes over the last piece while that one leaves. */
@@ -777,9 +781,11 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 
 .game-foot { display: grid; gap: 8px; margin-top: 20px; }
 /* The buttons of both games on the same line, however long the text is. */
-@media (min-width: 600px) { .game { display: grid; grid-template-rows: auto 1fr; align-self: stretch; } .game-foot { grid-template-rows: auto 1fr auto; } }
+@media (min-width: 600px) { .game { display: grid; grid-template-rows: auto 1fr; align-self: stretch; } .game-foot { grid-template-rows: auto 1fr auto; } .game-jere .game-foot { grid-template-rows: auto auto 1fr auto; } }
 .game-foot h3 { font: 400 clamp(22px, 1.8vw, 36px) / 1.05 var(--anton); text-transform: uppercase; -webkit-font-smoothing: antialiased; }
 .game-foot p { font-size: 1rem; line-height: 1.5; color: #d8cfc0; }
+/* Who he is, before any number of the game. */
+.game-foot .game-who { color: var(--acid); font: 400 clamp(19px, 1.45vw, 30px) / 1.15 var(--anton); text-transform: uppercase; text-wrap: balance; -webkit-font-smoothing: antialiased; }
 .game-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
 /* The way back: the smoke of the city, upside down, over the sky of the street. */

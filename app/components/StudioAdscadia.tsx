@@ -37,6 +37,7 @@ export function StudioAdscadia({ locale }: { locale: Locale }) {
           </a>
           <div className="game-foot">
             <h3>{t.jere.title}</h3>
+            <p className="game-who">{t.jere.who}</p>
             <p>{t.jere.line}</p>
             <p className="game-keys">
               <a className="slab" href={adscadia.jereKlein.appStore} target="_blank" rel="noopener">{t.appStore}</a>

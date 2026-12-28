@@ -1,6 +1,8 @@
 import type { Locale } from "./site";
 
-/** Copy for the home page. Plain, first person, and only facts that are on the site or public. */
+/** Copy for the home page. Plain, first person, and only facts that are on the site or public.
+ * Who Jere Klein is comes from Spotify Wrapped 2026, for Chile: third of all artists and first of the Chilean ones, with 512
+ * million plays (theclinic.cl/2026/12/02/spotify-wrapped-2026-chile-ranking and radioagricultura.cl, December 2, 2026). */
 export const homeCopy = {
   en: {
     hero: {
@@ -36,7 +38,8 @@ export const homeCopy = {
       visit: "adscadia.com",
       jere: {
         title: "Jere Klein, the official game",
-        line: "In its first week: 11,000+ players and 4.9 on Google Play.",
+        who: "Chile’s most-streamed local artist of 2026",
+        line: "512M+ plays on Spotify in the country. The game: 11,000+ players and 4.9 on Google Play in its first week.",
         video: "Gameplay of the official Jere Klein mobile game by Adscadia",
       },
       skate: {
@@ -87,7 +90,8 @@ export const homeCopy = {
       visit: "adscadia.com",
       jere: {
         title: "Jere Klein, el juego oficial",
-        line: "En su primera semana: 11.000+ jugadores y 4,9 en Google Play.",
+        who: "El artista chileno más escuchado en Chile en 2026",
+        line: "Más de 512 millones de reproducciones en Spotify en el país. El juego: 11.000+ jugadores y 4,9 en Google Play en su primera semana.",
         video: "Partida del juego móvil oficial de Jere Klein, hecho por Adscadia",
       },
       skate: {

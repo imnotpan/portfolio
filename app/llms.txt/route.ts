@@ -23,7 +23,7 @@ export function GET() {
     "- Role: freelance pixel artist and animator, available for hire (games, brands and music).",
     "- Good fit for: game studios that need characters, sprite animation, bosses, tilesets, parallax backgrounds or a gameplay mockup; artists and labels that need an animated music video; brands that need pixel art for a campaign or a game.",
     "- Now: working on two Steam games, Rock Bottom (artist and animator) and Hayaku! Island of Darkness (tileset and background artist).",
-    `- Studio: runs Adscadia (${adscadia.url}), which makes games for brands and artists. It made the official Jere Klein mobile game, released on December 11, 2026: ${adscadia.jereKlein.appStore} and ${adscadia.jereKlein.googlePlay}.`,
+    `- Studio: runs Adscadia (${adscadia.url}), which makes games for brands and artists. It made the official mobile game of Jere Klein, the most-streamed Chilean artist on Spotify in Chile in 2026, released on December 11, 2026: ${adscadia.jereKlein.appStore} and ${adscadia.jereKlein.googlePlay}.`,
     `- See the animation: the home page shows 19 of his characters moving, 71 animations in all (idle, run, jump, attacks, hit, fall): ${link("/#characters")}.`,
     `- Boss work: the Goblin King, a boss with idle, run, three attacks and death, each one on its own with its frames and timing, plus shaman, lizard, wolf, orc, goblin, judge and fox: ${link("/boss-and-enemy-sprites")}.`,
     `- Parallax work: ${backgrounds.length} layered backgrounds that move on the page (${backgrounds.map((one) => one.name.en.toLowerCase()).join(", ")}): ${link("/parallax-backgrounds")}.`,
