@@ -5,6 +5,7 @@ import { artistName, personJsonLd, siteName, siteUrl, type Locale } from "../lib
 import { professionalServiceJsonLd, studioId } from "../lib/schema";
 import { JsonLd } from "./JsonLd";
 import { Sparks } from "./Sparks";
+import "../cursor.css";
 import "../globals.css";
 
 /** Body copy: Archivo (OFL), the family the title face is drawn from. */

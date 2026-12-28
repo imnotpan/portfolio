@@ -53,21 +53,8 @@
   box-sizing: border-box;
 }
 
-/* The pointer is the hand Kevin drew for his cat game: open, and a fist while the button is down (scripts/build-cursors.py). */
-html {
-  --open: url("/media/brand/hand.png?v=2") 17 4, auto;
-  --shut: url("/media/brand/fist.png?v=2") 17 4, auto;
-  --pointer: var(--open);
-  cursor: var(--pointer);
-}
-
-@supports (cursor: image-set(url("a.png") 1x) 0 0, auto) {
-  html {
-    --open: image-set(url("/media/brand/hand.png?v=2") 1x, url("/media/brand/hand@2x.png?v=2") 2x) 17 4, auto;
-    --shut: image-set(url("/media/brand/fist.png?v=2") 1x, url("/media/brand/fist@2x.png?v=2") 2x) 17 4, auto;
-  }
-}
-
+/* The pointer is the hand Kevin drew for his cat game: pointing, and with the finger bent while the button is down (cursor.css). */
+html { --pointer: var(--open); cursor: var(--pointer); }
 html:active { --pointer: var(--shut); }
 :is(a, button, summary, label, select, [role="button"]) { cursor: var(--pointer); }
 
