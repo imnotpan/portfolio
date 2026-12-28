@@ -60,9 +60,9 @@ export function SelectedWork({ locale }: { locale: Locale }) {
                   </span>
                 </p>
                 {study.youtubeId ? (
-                  <VideoLink className="key key-small" youtube={study.youtubeId} film={study.film} title={study.title} closeLabel={h.dialog.close}>{h.work.watch}</VideoLink>
+                  <VideoLink className="key key-go" youtube={study.youtubeId} film={study.film} title={study.title} closeLabel={h.dialog.close}>{h.work.watch}</VideoLink>
                 ) : (
-                  <Link className="key key-small" href={href} prefetch={false}>{h.work.see}</Link>
+                  <Link className="key key-go" href={href} prefetch={false}>{h.work.see}</Link>
                 )}
               </div>
             </li>

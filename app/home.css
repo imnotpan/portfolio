@@ -77,6 +77,8 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .key:hover { --face: #ff4fa8; --light: #ff9ed0; --shade: #a81f66; }
 .key:active { padding: calc(5 * var(--w)) calc(6 * var(--w)) calc(4 * var(--w)); box-shadow: inset 0 var(--w) 0 var(--shade), var(--out); }
 .key-hot { --face: #ff4fa8; --light: #ff9ed0; --shade: #a81f66; }
+/* Pink is for writing to him, and lime for seeing the work. */
+.key-go { --face: #d7ff3a; --light: #f4ffb8; --shade: #8fae12; }
 .key-hot:hover { --face: #fff; --light: #fff; --shade: #b9aed6; }
 .key-quiet { --face: #3a3260; --light: #6d62a0; --shade: #231c40; color: #efe6d0; }
 .key-quiet:hover { color: var(--black); }
@@ -457,8 +459,8 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
     display: flex;
     flex-wrap: wrap;
     align-content: flex-end;
-    align-items: baseline;
-    gap: calc(4 * var(--w)) calc(3 * var(--w));
+    align-items: center;
+    gap: calc(4 * var(--w));
     height: 100svh;
     margin-top: -100svh;
     padding: 0 var(--side) calc(10 * var(--w));
@@ -519,7 +521,6 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   .bump-text h3 { width: 100%; font-size: calc(24 * var(--w)); pointer-events: none; }
   .bump-text h3 a { pointer-events: auto; }
   .bump-text p { flex: 0 1 auto; order: 1; max-width: calc(100% - 80 * var(--w)); text-wrap: balance; }
-  .bump-text .key { font: var(--chip); line-height: 1; }
 }
 
 /* Two shots of the same video, cut like a film. */
@@ -541,13 +542,15 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 }
 
 @media (min-width: 1921px) { .bumps { --zoom: 12; } }
+/* On the biggest screens the key does not grow as much as the letters. */
+@media (min-width: 2400px) and (min-height: 1250px) { .bump-text .key { --w: 4px; font-size: 40px; } }
 
 @media (max-width: 699px), (max-width: 989px) and (orientation: portrait) {
   /* The picture on top, wide enough for everybody who is in it, and the words in the black under it, as on a card between two shows. */
   .bumps { --zoom: 3 !important; --tall: 405px; }
   .bumps-title { position: relative; top: auto; left: auto; padding: calc(16 * var(--w)) var(--side) calc(9 * var(--w)); background: var(--black); }
   .bumps-title h2 { padding: 0; }
-  .bump, .bump:first-child { height: calc(var(--tall) + 82 * var(--w)); margin: 0; }
+  .bump, .bump:first-child { height: calc(var(--tall) + 87 * var(--w)); margin: 0; }
   /* No stack here: each picture comes out of the black and goes back into it. */
   .bump { background: var(--black); }
   .bump-picture {
@@ -573,10 +576,10 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 
 @media (min-width: 700px) and (max-width: 989px) and (orientation: portrait) {
   .bumps { --zoom: 5 !important; --tall: 675px; }
-  .bump { height: calc(var(--tall) + 62 * var(--w)) !important; }
+  .bump { height: calc(var(--tall) + 70 * var(--w)) !important; }
 }
 
-@media (max-width: 374px) { .bump { height: calc(var(--tall) + 96 * var(--w)) !important; } }
+@media (max-width: 374px) { .bump { height: calc(var(--tall) + 101 * var(--w)) !important; } }
 
 /* ------------------------------------------------------------ everything else */
 /* It comes over the last piece while that one leaves. */
