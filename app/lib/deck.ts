@@ -7,6 +7,8 @@ const [CW, CH] = data.cart;
 /** On the sheet of the cartridges: front, side and back in a row, and the top under the front. */
 const EDGE = 12;
 const [CELL_W, CELL_H] = [CW * 2 + EDGE, CH + EDGE];
+/** Its outline, from top to bottom: how far in it is, and from which row to which. The corners are round and the foot is narrower. */
+const OUTLINE = [[1, 1, 2], [0, 2, 35], [2, 35, CH]];
 /** The character of the label has a layer of its own, with some air around it, and ends where the label ends. */
 const [AIR_X, AIR_Y] = data.air;
 const FOOT = 30;
@@ -258,10 +260,27 @@ export class Deck {
     for (let x = start - 96; x < w; x += 96) ctx.drawImage(this.art.planks, x, y);
   }
 
+  /** Everything between its front and its back, in the colour of the lines: without it, the round corners between the lid and the side are holes. */
+  private solid(x: number, y: number, z: number, rows: number) {
+    const { ctx, eye } = this;
+    const near = eye.focus + z;
+    ctx.fillStyle = "#0b0816";
+    for (let v = EDGE; v > 0; v--) {
+      const q = near / (near + v);
+      const [across, down] = [(px: number) => Math.round(eye.x + (px - eye.x) * q), (py: number) => Math.round(eye.y + (py - eye.y) * q)];
+      for (const [edge, from, to] of OUTLINE) {
+        if (rows <= from) continue;
+        const [left, high] = [across(x + edge), down(y + from)];
+        ctx.fillRect(left, high, across(x + CW - edge) - left, down(y + Math.min(to, rows)) - high);
+      }
+    }
+  }
+
   /** A cartridge that looks at the eye: the box, the label and, a little in front of it, the character. */
   private cart(cart: Cart, x: number, y: number, z: number, rows = CH) {
     const { ctx, eye, art } = this;
     const [sx, sy] = [(cart.i % 5) * CELL_W, Math.floor(cart.i / 5) * CELL_H];
+    this.solid(x, y, z, rows);
     eye.lid(x + 1, y + 1, CW - 2, z, EDGE, (py, left, wide, v, last) => {
       ctx.drawImage(art.carts, sx, sy + CH + Math.min(EDGE - 1, Math.floor(v)), CW, 1, left, py, wide, 1);
       ctx.fillStyle = "#0b0816";
@@ -270,8 +289,8 @@ export class Deck {
       ctx.fillRect(left + wide - 1, py, 1, 1);
     });
     const right = x + CW / 2 < eye.x;
-    for (const [edge, from, tall] of [[0, 2, 33], [2, 35, CH - 35]]) {
-      const high = Math.min(tall, rows - from);
+    for (const [edge, from, to] of OUTLINE.slice(1)) {
+      const high = Math.min(to, rows) - from;
       if (high <= 0) continue;
       eye.side(right ? x + CW - edge : x + edge, y + from, high, z, EDGE, (px, top, t, u, last) => {
         ctx.drawImage(art.carts, sx + CW + Math.min(EDGE - 1, Math.floor(u)), sy + from, 1, high, px, top, 1, t);
@@ -311,11 +330,15 @@ export class Deck {
     };
     const [half, deep] = [CW / 2, EDGE / 2];
     face(art.carts, sx + CW + EDGE, sy, CW, CH, CH / 2, corner(half, deep), corner(-half, deep));
-    face(art.carts, sx + CW, sy, EDGE, CH, CH / 2, corner(half, -deep), corner(half, deep));
-    face(art.carts, sx + CW, sy, EDGE, CH, CH / 2, corner(-half, deep), corner(-half, -deep));
+    for (const [edge, from, to] of OUTLINE.slice(1)) {
+      // The foot starts a little further in: the front and the back are over it, and no line of light is left between them.
+      const out = half - (edge && edge + 1);
+      face(art.carts, sx + CW, sy + from, EDGE, to - from, CH / 2 - from, corner(out, -deep), corner(out, deep));
+      face(art.carts, sx + CW, sy + from, EDGE, to - from, CH / 2 - from, corner(-out, deep), corner(-out, -deep));
+    }
     face(art.carts, sx, sy, CW, CH, CH / 2, corner(-half, -deep), corner(half, -deep));
     const [fw, fh] = [CW + AIR_X * 2, CH + AIR_Y];
-    face(art.figures, (cart.i % 10) * fw, Math.floor(cart.i / 10) * fh, fw, AIR_Y + FOOT, CH / 2 + AIR_Y, corner(-fw / 2, -deep - 6), corner(fw / 2, -deep - 6));
+    face(art.figures, (cart.i % 10) * fw, Math.floor(cart.i / 10) * fh, fw, AIR_Y + FOOT, CH / 2 + AIR_Y, corner(-fw / 2, -deep - 2), corner(fw / 2, -deep - 2));
   }
 
   /** The console, with its cartridge between the slot and its lip. */
