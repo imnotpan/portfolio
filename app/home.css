@@ -449,10 +449,11 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   align-items: center;
   justify-content: space-between;
   gap: calc(16 * var(--w));
-  padding: calc(20 * var(--w)) var(--side) calc(30 * var(--w));
+  padding: calc(30 * var(--w)) var(--side);
   border-block: calc(2 * var(--w)) solid #0d0d0d;
-  /* The smoke, 222 rows down the picture, lies on the edge: under it, a clean cut and the night. */
-  background: #c4003e url("/media/adscadia/city.webp") 50% calc(100% + 104 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
+  /* The smoke, 222 rows down the picture, lies on the edge: under it, a clean cut and the night. The same smoke hangs
+     from the other edge, only its low part and out of step, so that one is not the mirror of the other. */
+  background: url("/media/adscadia/smoke.webp") calc(-150 * var(--w)) 0 / calc(379 * var(--w)) auto repeat-x, #c4003e url("/media/adscadia/city.webp") 50% calc(100% + 104 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
   color: #f2eadb;
   image-rendering: pixelated;
 }

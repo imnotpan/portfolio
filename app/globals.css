@@ -55,16 +55,16 @@
 
 /* The pointer is the hand Kevin drew for his cat game: open, and a fist while the button is down (scripts/build-cursors.py). */
 html {
-  --open: url("/media/brand/hand.png") 16 2, auto;
-  --shut: url("/media/brand/fist.png") 16 2, auto;
+  --open: url("/media/brand/hand.png?v=2") 17 4, auto;
+  --shut: url("/media/brand/fist.png?v=2") 17 4, auto;
   --pointer: var(--open);
   cursor: var(--pointer);
 }
 
 @supports (cursor: image-set(url("a.png") 1x) 0 0, auto) {
   html {
-    --open: image-set(url("/media/brand/hand.png") 1x, url("/media/brand/hand@2x.png") 2x) 16 2, auto;
-    --shut: image-set(url("/media/brand/fist.png") 1x, url("/media/brand/fist@2x.png") 2x) 16 2, auto;
+    --open: image-set(url("/media/brand/hand.png?v=2") 1x, url("/media/brand/hand@2x.png?v=2") 2x) 17 4, auto;
+    --shut: image-set(url("/media/brand/fist.png?v=2") 1x, url("/media/brand/fist@2x.png?v=2") 2x) 17 4, auto;
   }
 }
 
