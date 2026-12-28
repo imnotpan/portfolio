@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type FocusEvent, type ReactNode } from "react";
 
 /** One piece per screen, and each one turns into the next (home.css says how). Gives them the whole zoom that covers the
     window, tells each one how far it has come and gone, and stops what nobody can see. */
@@ -32,6 +32,9 @@ export function Bumps({ children }: { children: ReactNode }) {
       const over = share(1 - works.getBoundingClientRect().top / room.clientHeight);
       show.style.setProperty("--gone", over.toFixed(4));
       room.toggleAttribute("data-covered", over === 1);
+      // For the title of the section, which stands on the first one.
+      works.style.setProperty("--come", come[0].toFixed(4));
+      works.style.setProperty("--go", come[1].toFixed(4));
       pieces.forEach((piece, n) => {
         const last = n === pieces.length - 1;
         const [here, gone, left] = [come[n], last ? 0 : come[n + 1], last ? out : 0];
@@ -43,6 +46,7 @@ export function Bumps({ children }: { children: ReactNode }) {
         else if (here < 1) piece.dataset.moving = "in";
         else delete piece.dataset.moving;
         piece.toggleAttribute("data-covered", gone === 1 || left === 1 || here === 0);
+        piece.toggleAttribute("data-early", here < 0.5);
       });
     };
     const ask = () => (frame ||= requestAnimationFrame(place));
@@ -57,5 +61,12 @@ export function Bumps({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <ul className="bumps" ref={list}>{children}</ul>;
+  /** With the keyboard, to the place where the piece is whole: its words stand on it and are not seen anywhere else. */
+  const bring = ({ target }: FocusEvent<HTMLElement>) => {
+    const words = target.closest<HTMLElement>(".bump-text");
+    if (!words || !target.matches(":focus-visible") || getComputedStyle(words).position !== "sticky") return;
+    requestAnimationFrame(() => scrollTo({ top: scrollY + words.parentElement!.getBoundingClientRect().top + words.clientHeight }));
+  };
+
+  return <ul className="bumps" ref={list} onFocus={bring}>{children}</ul>;
 }
