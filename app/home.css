@@ -1,6 +1,5 @@
 /* Home page.
-   A giant character inside one of Kevin's worlds; then his videos and scenes, one per screen; everything
-   else on a wall without frames; a portal to Adscadia; and a street at night to write to him.
+   A giant character inside one of Kevin's worlds; then his work, three pieces and a wall without frames; a strip about Adscadia; and a street at night to write to him.
    Everything is measured in --w, one pixel of the small drawings (see globals.css): letters, shadows and keys. */
 
 :root {
@@ -14,7 +13,7 @@
 
 @media (min-width: 1700px) and (min-height: 900px) { :root { --read: 400 30px / 1.3 var(--pixel); --chip: 400 30px / 1.1 var(--pixel); } }
 
-:is(.room, .bump, .archive, .night) { -webkit-font-smoothing: none; }
+:is(.room, .archive, .night) { -webkit-font-smoothing: none; }
 
 :is(.room-title h1, .archive h2, .night h2) {
   width: fit-content;
@@ -89,29 +88,28 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 /* ------------------------------------------------------------ the menu bar */
 /* Over the pictures there is no bar: only the words, each on its strip, like the rest of the small print. */
 .site-header { padding: 0 var(--side); }
-:root:not([data-world]) .site-header { background: none; border-bottom-color: transparent; }
+:root .site-header { background: none; border-bottom-color: transparent; }
 
-/* In the studio, which has a bar, they keep their places: only the colours change. */
 .site-header :is(.brand, .site-nav > a) { padding: 6px 9px 7px; }
 .site-header :is(.brand-name, .brand-alias, .site-nav > a) { font: var(--chip); opacity: 1; }
 .site-header .site-nav { gap: var(--w); }
-:root:not([data-world]) .site-header :is(.brand, .site-nav > a) { background: var(--black); }
-:root:not([data-world]) .site-header :is(.brand-name, .brand-alias, .site-nav > a) { color: #fff !important; }
-:root:not([data-world]) .site-header .site-nav > a:hover { background: #ff4fa8; color: var(--black) !important; }
-:root:not([data-world]) .site-header .site-nav > .nav-contact { background: #ff4fa8; color: var(--black) !important; }
-:root:not([data-world]) .site-header .site-nav > .nav-contact:hover { background: #fff; }
+:root .site-header :is(.brand, .site-nav > a) { background: var(--black); }
+:root .site-header :is(.brand-name, .brand-alias, .site-nav > a) { color: #fff !important; }
+:root .site-header .site-nav > a:hover { background: #ff4fa8; color: var(--black) !important; }
+:root .site-header .site-nav > .nav-contact { background: #ff4fa8; color: var(--black) !important; }
+:root .site-header .site-nav > .nav-contact:hover { background: #fff; }
 
 /* On a phone the name and the menu are a pair: two strips of the same height. */
 @media (max-width: 760px) {
   .site-header .brand { align-items: center; height: 36px; }
   .nav-toggle { position: relative; height: 36px; border: 0; }
   .nav-toggle::after { content: ""; position: absolute; inset: -4px; }
-  :root:not([data-world]) .nav-toggle { background: var(--black); }
+  :root .nav-toggle { background: var(--black); }
 
   /* And the menu is the one of the other pages: rows for a thumb, not strips. */
   .site-header .site-nav { gap: 0; }
   .site-header .site-nav > a { padding: 16px 0 14px; font: 400 var(--px-m) / 1 var(--pixel); }
-  :root:not([data-world]) .site-header .site-nav > a:not(.nav-contact) { background: none; }
+  :root .site-header .site-nav > a:not(.nav-contact) { background: none; }
   .site-header .site-nav > .nav-contact { margin-top: 12px; padding: 18px 0 20px; }
 }
 
@@ -245,81 +243,7 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 :is(.who-moves, .kinds) button:hover { background: #ff4fa8; color: var(--black); }
 :is(.who-moves, .kinds) button[aria-pressed="true"] { background: #d7ff3a; color: var(--black); }
 
-/* The other worlds, as small models of paper: a sky, something that comes out of it and a piece of ground. The one that is
-   on stands higher, with its name. --m: how big a pixel of the models is: they are small also where everything is bigger. */
-.places {
-  --m: 2px;
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--bar) + 6 * var(--w));
-  right: calc(var(--side) - 2 * var(--w));
-  display: grid;
-  grid-auto-flow: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.places button { position: relative; display: block; padding: 0; border: 0; background: none; color: #fff; }
-
-.places i { position: relative; display: block; width: calc(44 * var(--m)); height: calc(56 * var(--m)); }
-
-/* Its three layers: the sky, the thing and the ground. The sky moves with the mouse, and they come apart under it. */
-.places b {
-  position: absolute;
-  inset: 0;
-  background: url("/media/worlds/places.webp") calc(var(--x) * -44 * var(--m)) calc(var(--row, 0) * -56 * var(--m)) / calc(308 * var(--m)) auto no-repeat;
-  image-rendering: pixelated;
-  translate: calc(var(--side-way, 0) * var(--m)) calc(var(--up, 0) * -1 * var(--m));
-}
-
-.places b:nth-child(1) { --side-way: var(--lean, 0); }
-.places b:nth-child(2) { --row: 1; }
-.places b:nth-child(3) { --row: 2; }
-.places button[aria-pressed="true"] b { --up: 3; }
-.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(1) { --up: 5; }
-.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(2) { --up: 7; }
-.places button:is(:hover, :focus-visible, [aria-pressed="true"]) b:nth-child(3) { --up: 3; }
-.places button:active b { --up: 0 !important; }
-
-@media (prefers-reduced-motion: no-preference) { .places b { transition: translate 160ms steps(3); } }
-
-.places span {
-  position: absolute;
-  z-index: 1;
-  top: calc(100% + 1 * var(--w));
-  left: 50%;
-  padding: calc(1 * var(--w)) calc(3 * var(--w)) calc(2 * var(--w));
-  background: var(--black);
-  font: var(--chip);
-  text-transform: lowercase;
-  translate: -50% 0;
-  visibility: hidden;
-}
-
-.places button:is(:hover, :focus-visible, [aria-pressed="true"]) span { visibility: visible; }
-.places button[aria-pressed="true"] span { background: #d7ff3a; color: var(--black); }
-/* The one that is on also says what the row is for. */
-.places small { display: none; font-size: 1em; }
-.places button[aria-pressed="true"]:not(:hover, :focus-visible) small { display: inline; }
-.places span { white-space: nowrap; }
-.places li:last-child span { right: 0; left: auto; translate: none; }
-.places button:is(:hover, :focus-visible) span { z-index: 2; background: #ff4fa8; color: var(--black); }
-
-/* On a fine screen a pixel can be of one and a half. */
-@media (min-width: 990px) and (max-width: 1699px) and (min-resolution: 2dppx) { .places { --m: 1.5px; } }
 @media (min-width: 990px) and (max-width: 1160px) { .room { --middle: 0.57; } }
-
-/* Where seven in a row would reach the title, two rows. */
-@media (max-width: 1240px) {
-  .places { grid-template-columns: repeat(4, auto); grid-auto-flow: row; row-gap: calc(14 * var(--w)); }
-  .places li:first-child { grid-column-start: 2; }
-}
-
-/* Narrower: the same models with pixels of half the size. */
-@media (max-width: 989px) {
-  .places { --m: calc(var(--w) / 2); }
-}
 
 @media (min-width: 700px) and (max-width: 989px) and (max-height: 900px) {
   .room { --middle: 0.76; }
@@ -332,10 +256,9 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 
 @media (min-width: 700px) and (max-width: 989px) and (min-height: 901px) { .room { --floor: 0.3; } }
 
-/* On a phone everything is one column: the words, the character as big as it fits with what it does at its feet, the worlds
-   and the table. What can be touched is all below, near the thumb. */
+/* On a phone everything is one column: the words, the character as big as it fits with what it does at its feet, and the table. What can be touched is all below, near the thumb. */
 @media (max-width: 699px) {
-  .room { --middle: 0.5; --rise: 182; --floor: 0.36; --view: 175; min-height: 560px; padding: calc(var(--bar) + 4 * var(--w)) var(--gutter) 0; }
+  .room { --middle: 0.5; --rise: 150; --floor: 0.36; --view: 175; min-height: 560px; padding: calc(var(--bar) + 4 * var(--w)) var(--gutter) 0; }
   .room-title { position: relative; top: auto; left: auto; max-width: none; }
   .room-title h1 { margin-bottom: calc(3 * var(--w)); font-size: calc(20 * var(--w)); }
   .room-links { margin-top: calc(6 * var(--w)); }
@@ -345,17 +268,13 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   /* What it does goes in as many lines as it takes, two at most, and is big enough for a finger. */
   .room-who { --under: 10; right: var(--gutter); left: var(--gutter); width: auto; gap: calc(3 * var(--w)); translate: none; }
   .who-moves button { padding-block: calc(3 * var(--w)) calc(4 * var(--w)); }
-  .places { top: auto; right: var(--gutter); bottom: calc(81 * var(--w)); left: var(--gutter); grid-template-columns: none; grid-auto-flow: column; justify-content: space-between; }
-  .places li:first-child { grid-column-start: auto; }
-  /* No room for names: a line under the one that is on. */
-  .places span { width: 100%; height: var(--w); padding: 0; overflow: hidden; color: transparent !important; }
 }
 
 /* The smallest phones: the character needs that row. */
-@media (max-width: 340px) { .room { --rise: 142 !important; } .places { display: none; } }
+@media (max-width: 340px) { .room { --rise: 142 !important; } }
 
 @media (max-width: 699px) and (max-height: 740px) {
-  .room { --rise: 173; padding-top: calc(var(--bar) + 2 * var(--w)); }
+  .room { --rise: 142; padding-top: calc(var(--bar) + 2 * var(--w)); }
   .room-who { --under: 7; gap: calc(2 * var(--w)); }
   .room-title > p { display: none; }
   .room-links { margin-top: 0; }
@@ -364,17 +283,15 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 /* A phone on its side: only the title, the character and the table. */
 @media (max-height: 459px) {
   .room { --middle: 0.5; --rise: 58; --floor: 0.42; --view: 75; min-height: 0; padding: 0; }
-  .places { top: calc(var(--bar) + 6 * var(--w)); right: calc(var(--side) - 2 * var(--w)); bottom: auto; left: auto; grid-template-columns: none; grid-auto-flow: column; }
-  .places li:first-child { grid-column-start: auto; }
   .room-title { position: absolute; top: calc(var(--bar) + 2 * var(--w)); left: var(--side); max-width: calc(152 * var(--w)); }
   .room-title h1 { font-size: calc(20 * var(--w)); }
   .mail-long { display: none; }
   .mail-short { display: inline; }
   .room-title > p { display: none; }
-  .room-who, .places span { display: none; }
+  .room-who { display: none; }
 }
 
-@media (max-width: 760px) and (max-height: 459px) { .room { --middle: 0.68; } .places { display: none; } }
+@media (max-width: 760px) and (max-height: 459px) { .room { --middle: 0.68; } }
 
 /* The same shelf in buttons: for the keyboard and screen readers, and on sight where there are no scripts. */
 .shelf { margin: 0; padding: 0; list-style: none; }
@@ -391,8 +308,8 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 }
 
 @media (scripting: none) {
-  .show > .room { position: relative; height: auto; padding-top: 100svh; background-position-y: calc(78svh - 580 * var(--w)); }
-  :is(.room-who, .places) { display: none; }
+  .room { position: relative; height: auto; padding-top: 100svh; background-position-y: calc(78svh - 580 * var(--w)); }
+  .room-who { display: none; }
   .shelf {
     position: relative;
     display: flex;
@@ -407,88 +324,25 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   }
 }
 
-/* ------------------------------------------------------------ one piece per screen */
-/* The first screen stays while the works come over it. */
-.show { position: relative; }
-.show-top { position: absolute; top: 0; }
-.show > .room { position: sticky; top: 0; }
-.works { position: relative; z-index: 3; display: flow-root; }
-/* It begins over the first screen, whose buttons have to be reached through it. */
-.bumps { --zoom: 8; position: relative; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+/* ------------------------------------------------------------ the work */
+.page-top { position: absolute; top: 0; }
 
-/* One scene turns into the next without an edge. Each piece lasts three screens: in the first one, over the piece before,
-   its picture is already in place, still, and appears from the bottom to the top through a soft front almost half a
-   window tall, while its words come up with the page; the second one is its own; and in the last one the next piece covers
-   it. The last piece goes the same way, over the world that is behind the page. --in: how much of it
-   has arrived; --gone: how much the next one has covered; --out: how much of the last one has left (Bumps.tsx). */
-.bump { position: relative; height: 300svh; margin-top: -200svh; color: #fff; }
-.bump:first-child { margin-top: -100svh; }
-
-.bump-picture {
-  --soft: 45svh;
-  --edge-in: calc(72svh - var(--in, 1) * 117svh);
-  --edge-out: calc(100svh - var(--out, 0) * 145svh);
-  position: sticky;
-  top: 0;
-  display: block;
-  height: 100svh;
-  overflow: hidden;
-  pointer-events: auto;
+/* Three pieces of 16:9 cut like the panels of a comic: the first one is as tall as the other two together. */
+.panels {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-block: calc(2 * var(--w)) solid var(--black);
+  background: var(--black);
+  gap: calc(2 * var(--w));
+  list-style: none;
 }
 
-/* Where they are one over the other: not in narrow windows, see below. */
-@media (min-width: 990px), (min-width: 700px) and (orientation: landscape) {
-  .bump[data-moving="in"] .bump-picture {
-    -webkit-mask-image: linear-gradient(transparent var(--edge-in), #000 calc(var(--edge-in) + var(--soft)));
-    mask-image: linear-gradient(transparent var(--edge-in), #000 calc(var(--edge-in) + var(--soft)));
-  }
+.panel { position: relative; overflow: hidden; color: #fff; }
+.panel-picture { --zoom: 4; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 
-  .bump[data-moving="out"] .bump-picture {
-    -webkit-mask-image: linear-gradient(#000 var(--edge-out), transparent calc(var(--edge-out) + var(--soft)));
-    mask-image: linear-gradient(#000 var(--edge-out), transparent calc(var(--edge-out) + var(--soft)));
-  }
-
-  /* What is under a whole picture, or has not arrived, is not there. */
-  .bump[data-covered] .bump-picture { visibility: hidden; }
-
-  /* The words belong to their picture: they stand still on it, the next one covers both, and they come when theirs is
-     almost whole. Until then the hand still reaches what is under (data-early). */
-  .bump-text {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-end;
-    align-items: center;
-    gap: calc(4 * var(--w));
-    height: 100svh;
-    margin-top: -100svh;
-    padding: 0 var(--side) calc(10 * var(--w));
-    opacity: min(var(--in, 1) * 4 - 2, 1 - var(--out, 0) * 3);
-  }
-  .bump:is([data-early], [data-covered]) :is(.bump-picture, .bump-text *) { pointer-events: none; }
-  /* Not hidden: the keyboard still finds them, and the page goes to their place (Bumps.tsx). */
-  .bump[data-covered] .bump-text { opacity: 0; }
-
-  @media (prefers-reduced-motion: no-preference) { .bump-picture { translate: 0 calc((1 - var(--in, 1) - var(--out, 0)) * 28svh); } }
-  /* Without that way up, the front starts where the window ends. */
-  @media (prefers-reduced-motion: reduce) { .bump-picture { --edge-in: calc(100svh - var(--in, 1) * 145svh); } }
-}
-
-/* The words go first and come last. */
-.room > :is(.room-title, .room-who, .places) { opacity: calc(1 - var(--gone, 0) * 2.6); }
-.room[data-covered] { background: none; }
-.room[data-covered] > :is(canvas, .crt) { visibility: hidden; }
-
-@media (scripting: none) {
-  .bump, .bump:first-child { height: 100svh; margin: 0; }
-  .bump[data-covered] .bump-picture { position: absolute; inset: 0; visibility: visible; }
-  .bump[data-covered] .bump-text { opacity: 1; }
-  .bump[data-covered] :is(.bump-picture, .bump-text *) { pointer-events: auto; }
-}
-
-/* 240 x 135, as many whole times bigger as it takes to fill the window (Bumps.tsx). */
-.bump-picture :is(video, img) {
+/* 240 x 135, as many whole times bigger as it takes to fill its place (Panels.tsx). */
+.panel-picture :is(video, img) {
   position: absolute;
   top: 50%;
   left: calc(50% + (0.5 - var(--look, 0.5)) * (240 * var(--zoom) * 1px - 100%));
@@ -500,27 +354,50 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   translate: -50% -50%;
 }
 
-.bump-text { pointer-events: none; }
-.bump-text > * { pointer-events: auto; }
+/* On the foot of the picture: the name and, under it, the button and one line. */
+.panel-text { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--w)); padding: 0 var(--side) calc(8 * var(--w)); pointer-events: none; }
+.panel-text > * { pointer-events: auto; }
+.panel-text .key { margin: var(--w); }
 
-.bump-text h3 {
+.panel-text h3 {
+  width: 100%;
   color: #fff;
-  font: 400 calc(40 * var(--w)) / 1.05 var(--display);
-  text-transform: lowercase;
+  font: 400 calc(24 * var(--w)) / 1.05 var(--display);
   text-shadow: var(--w) var(--w) 0 var(--edge), calc(2 * var(--w)) calc(2 * var(--w)) 0 var(--edge), calc(3 * var(--w)) calc(3 * var(--w)) 0 var(--edge);
+  text-transform: lowercase;
+  white-space: nowrap;
 }
 
-.bump-text h3 a { text-decoration: none; }
-.bump-text h3 a::before { content: "["; content: "[" / ""; }
-.bump-text h3 a::after { content: "]"; content: "]" / ""; }
-.bump-text .key { margin: var(--w); }
+.panel-text h3 a { text-decoration: none; }
+.panel-text h3 a::before { content: "["; content: "[" / ""; }
+.panel-text h3 a::after { content: "]"; content: "]" / ""; }
 
-/* One block on the left, under the name of the site: the name, and under it the button, always in the same place, with
-   the line about the work beside it. Low enough to leave the feet of the characters free. */
-@media (min-width: 990px), (min-width: 700px) and (orientation: landscape) {
-  .bump-text h3 { width: 100%; font-size: calc(24 * var(--w)); pointer-events: none; }
-  .bump-text h3 a { pointer-events: auto; }
-  .bump-text p { flex: 0 1 auto; order: 1; max-width: calc(100% - 80 * var(--w)); text-wrap: balance; }
+@media (min-width: 700px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel:first-child { grid-column: 1 / -1; }
+  .panel-text { position: absolute; right: 0; bottom: 0; left: 0; }
+  /* The small ones: the name and the button in one row, on the ground, so that nobody in the picture is covered. */
+  .panel:not(:first-child) .panel-text { justify-content: space-between; gap: calc(1 * var(--w)); padding: 0 calc(4 * var(--w)) calc(3 * var(--w)); }
+  .panel:not(:first-child) p { display: none; }
+  .panel:not(:first-child) h3 { width: auto; font-size: calc(11 * var(--w)); text-shadow: var(--w) var(--w) 0 var(--edge), calc(2 * var(--w)) calc(2 * var(--w)) 0 var(--edge); }
+  .panel:not(:first-child) .key { padding: calc(1 * var(--w)) calc(3 * var(--w)) calc(3 * var(--w)); font-size: var(--px-s); }
+}
+
+@media (min-width: 990px) {
+  .panels { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+  .panel:first-child { grid-row: 1 / -1; grid-column: auto; }
+  .panel:first-child .panel-picture { height: 100%; }
+}
+
+/* On the biggest screens the key does not grow as much as the letters. */
+@media (min-width: 2400px) and (min-height: 1250px) { .panel:first-child .key { --w: 4px; font-size: 40px; } }
+
+/* On a phone the picture is whole, and the words are on the black under it. */
+@media (max-width: 699px) {
+  .panel-text { position: relative; margin-top: calc(-13 * var(--w)); padding-bottom: calc(10 * var(--w)); gap: calc(4 * var(--w)) calc(6 * var(--w)); }
+  .panel-text .key { flex: none; margin-left: 0; }
+  .panel-text p { flex: 1 1 0; }
+  .panel-text .cc { display: block; padding: 0; background: none; line-height: 1.25; text-wrap: balance; }
 }
 
 /* Two shots of the same video, cut like a film. */
@@ -533,69 +410,18 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   50%, 100% { opacity: 1; }
 }
 
-.bumps-title { position: absolute; z-index: 2; top: calc(var(--bar) + 10 * var(--w)); left: var(--side); display: grid; justify-items: start; gap: calc(4 * var(--w)); }
-/* It stands on pictures full of things: on a card, like the texts. */
-.bumps-title h2 { padding: calc(2 * var(--w)) calc(5 * var(--w)) calc(4 * var(--w)) calc(4 * var(--w)); background: var(--black); }
-/* It comes and goes with the first picture, standing still on it. */
-@media (min-width: 990px), (min-width: 700px) and (orientation: landscape) {
-  .bumps-title { position: sticky; left: auto; height: 0; margin: -100svh var(--side) 100svh; opacity: min(var(--come, 1) * 4 - 2, 3 - var(--go, 0) * 3.2); pointer-events: none; }
-}
+.archive { position: relative; z-index: 4; border-top: calc(2 * var(--w)) solid var(--black); color: #fff; }
 
-@media (min-width: 1921px) { .bumps { --zoom: 12; } }
-/* On the biggest screens the key does not grow as much as the letters. */
-@media (min-width: 2400px) and (min-height: 1250px) { .bump-text .key { --w: 4px; font-size: 40px; } }
-
-@media (max-width: 699px), (max-width: 989px) and (orientation: portrait) {
-  /* The picture on top, wide enough for everybody who is in it, and the words in the black under it, as on a card between two shows. */
-  .bumps { --zoom: 3 !important; --tall: 405px; }
-  .bumps-title { position: relative; top: auto; left: auto; padding: calc(16 * var(--w)) var(--side) calc(9 * var(--w)); background: var(--black); }
-  .bumps-title h2 { padding: 0; }
-  .bump, .bump:first-child { height: calc(var(--tall) + 42 * var(--w)); margin: 0; }
-  /* No stack here: each picture comes out of the black and goes back into it. */
-  .bump { background: var(--black); }
-  .bump-picture {
-    --front: linear-gradient(transparent, #000 18%, #000 72%, transparent);
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--tall);
-    -webkit-mask-image: var(--front);
-    mask-image: var(--front);
-  }
-  /* The black also comes and goes: over the first screen, and before the wall. */
-  .works::before, .works::after { position: absolute; right: 0; left: 0; height: 30svh; content: ""; pointer-events: none; }
-  .works::before { bottom: 100%; background: linear-gradient(transparent, var(--black)); opacity: calc(var(--gone, 0) * 4); }
-  .works::after { top: 100%; background: linear-gradient(var(--black), transparent); }
-  .bump-picture :is(video, img) { top: 0; translate: -50% 0; }
-  /* The name on the feet of the picture and, in one row under it, the button and two short lines: no paragraph on black. */
-  .bump-text { position: absolute; z-index: 1; top: calc(var(--tall) - 22 * var(--w)); right: var(--side); left: var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(6 * var(--w)); }
-  .bump-text h3 { width: 100%; font-size: min(calc(23 * var(--w)), calc((100vw - 2 * var(--side)) / 8.2)); white-space: nowrap; }
-  .bump-text p { flex: 1 1 0; order: 1; text-wrap: balance; }
-  /* On the black neither the strip nor the edge of the key is seen: name and key begin on one line. */
-  .bump-text .cc { display: block; padding: 0; background: none; line-height: 1.25; }
-  .bump-text .key { flex: none; margin-left: 0; }
-}
-
-@media (max-width: 699px) {
-  .bump-text .wide { display: none; }
-  .bump-text .cc > span:not(.wide) { display: block; }
-}
-
-@media (min-width: 700px) and (max-width: 989px) and (orientation: portrait) {
-  .bumps { --zoom: 5 !important; --tall: 675px; }
-  .bump { height: calc(var(--tall) + 44 * var(--w)) !important; }
-}
-
-/* ------------------------------------------------------------ everything else */
-/* It comes over the last piece while that one leaves. */
-@media (scripting: enabled) and (min-width: 990px), (scripting: enabled) and (min-width: 700px) and (orientation: landscape) { .archive { margin-top: -100svh; } }
-.archive { position: relative; z-index: 4; padding: calc(60 * var(--w)) 0 calc(60 * var(--w)); color: #fff; }
-
-.archive-head { margin: 0 var(--side) calc(6 * var(--w)); }
+/* Between the works, the Nova bay (Horizon.tsx). */
+.archive-head, .kinds-strip { position: relative; overflow: clip; background: #6b84d4; }
+.archive-head { padding: calc(16 * var(--w)) var(--side) calc(8 * var(--w)); }
+.archive-head > :not(canvas), .kinds { position: relative; }
+.horizon { position: absolute; top: 0; left: 0; max-width: none; image-rendering: pixelated; }
 .archive-now { margin-top: calc(5 * var(--w)); }
 /* What Kevin is working on now: up there where it fits, down here where the character needs the room. */
 @media (min-width: 990px), (min-width: 700px) and (min-height: 800px) { .archive-now { display: none; } }
 @media (max-width: 989px) and (max-height: 799px) { .room-now { display: none; } }
-.kinds { display: flex; flex-wrap: wrap; gap: var(--w); margin: 0 var(--side) calc(6 * var(--w)); }
+.kinds { display: flex; flex-wrap: wrap; gap: var(--w); padding: calc(8 * var(--w)) var(--side); }
 
 /* A wall from side to side, cut like the panels of a comic: two pixels of black between pieces. */
 .archive .gallery-grid {
@@ -613,208 +439,58 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .archive .tile { border: 0; }
 .archive .tile :is(.pixel-art, video) { image-rendering: pixelated; }
 .archive .tile:hover { z-index: 1; outline: calc(2 * var(--w)) solid #d7ff3a; outline-offset: 0; }
-.work-links { display: flex; flex-wrap: wrap; gap: calc(5 * var(--w)) calc(6 * var(--w)); margin: calc(12 * var(--w)) var(--side) 0; }
 
-/* ------------------------------------------------------------ the portal */
-.portal {
-  --ink: #0e0d0e;
-  --blood: #c71041;
-  --acid: #d7ff3a;
+/* ------------------------------------------------------------ Adscadia */
+/* One strip of its city, with its own face: on the left what it is and the way there, and on the right its first game. */
+.studio {
   --anton: var(--font-anton), Impact, sans-serif;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--w));
+  padding: calc(20 * var(--w)) var(--side) calc(30 * var(--w));
+  border-block: calc(2 * var(--w)) solid #0d0d0d;
+  /* The smoke, 222 rows down the picture, lies on the edge: under it, a clean cut and the night. */
+  background: #c4003e url("/media/adscadia/city.webp") 50% calc(100% + 104 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
   color: #f2eadb;
-}
-
-.portal-anchor { position: absolute; top: 0; }
-.portal-track { height: 100svh; }
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  /* The hole opens behind the last pictures of the wall, while they leave: no empty screens in between. */
-  .archive { padding-bottom: 0; }
-  .portal-track { height: 210vh; margin-top: -40svh; }
-  /* On a phone the last buttons stand in the middle: the hole waits for them to go. */
-  @media (max-width: 699px) { .portal-track { margin-top: -20svh; } }
-  .portal-anchor { top: calc((210vh - 100svh) * 0.8); }
-}
-
-.portal-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-
-.city { position: absolute; inset: 0; overflow: hidden; background: #c4003e; }
-
-.city i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(608 * var(--w));
-  height: calc(334 * var(--w));
-  margin: calc(-167 * var(--w)) 0 0 calc(-304 * var(--w));
-  background: 0 0 / 100% 100% no-repeat;
   image-rendering: pixelated;
 }
 
-.city i:first-child { inset: 0; width: auto; height: auto; margin: 0; background-size: cover; }
-/* Under the smoke there is only ink. */
-.city i:last-child::after { position: absolute; top: calc(100% - 2px); right: -100vw; left: -100vw; height: 100vh; background: #0d0d0d; content: ""; }
+.studio-what { display: grid; flex: none; justify-items: start; gap: calc(6 * var(--w)); }
+.studio h2 { margin: 0; text-shadow: none; }
+.studio h2::before,
+.studio h2::after { content: none; }
+.studio h2 img { display: block; width: calc(170 * var(--w)); max-width: 100%; height: auto; }
 
-/* Before it opens there is only the world. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .portal-track[data-beat="shut"] :is(.city, .city-name, .portal-mark, .portal-say) { visibility: hidden; }
-}
+/* The words of adscadia.com, on ink, line by line. */
+.studio :is(p, .studio-line) { text-wrap: balance; font: 400 calc(9 * var(--w)) / 1.45 var(--anton); text-transform: uppercase; }
+.studio :is(p, .studio-line) > span { padding: calc(1 * var(--w)) calc(3 * var(--w)); background: #0d0d0d; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-.portal-hole { position: absolute; left: 0; max-width: none; image-rendering: pixelated; }
-
-.portal-mark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(61 * var(--w));
-  max-width: none;
-  height: auto;
-  image-rendering: pixelated;
-  translate: -50% -50%;
-  animation: float 2.4s steps(4) infinite alternate, turn 5.2s steps(1) infinite;
-}
-
-/* It turns a little, and shows its body: the same drawing, one pixel behind the other. */
-@keyframes turn {
-  0%, 100% { filter: drop-shadow(var(--w) 0 0 #0d0d0d) drop-shadow(var(--w) 0 0 #7a0a29) drop-shadow(var(--w) 0 0 #7a0a29) drop-shadow(var(--w) 0 0 #0d0d0d); }
-  25%, 75% { filter: drop-shadow(var(--w) 0 0 #0d0d0d) drop-shadow(var(--w) 0 0 #7a0a29); }
-  37%, 63% { filter: drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29); }
-  50% { filter: drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29) drop-shadow(calc(-1 * var(--w)) 0 0 #7a0a29) drop-shadow(calc(-1 * var(--w)) 0 0 #0d0d0d); }
-}
-
-@keyframes float {
-  from { margin-top: calc(-2 * var(--w)); }
-  to { margin-top: calc(2 * var(--w)); }
-}
-
-.portal-track:not([data-beat="hole"]) :is(.portal-mark, .portal-say) { visibility: hidden; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) { :is(.portal-mark, .portal-say) { transition: opacity 420ms, visibility 420ms; } }
-
-.portal-say {
-  position: absolute;
-  top: calc(50% + 46 * var(--w));
-  left: 50%;
-  padding: calc(1 * var(--w)) calc(4 * var(--w));
-  background: #0d0d0d;
-  color: #f2eadb;
-  font: 400 calc(9 * var(--w)) / 1.3 var(--anton);
-  text-transform: uppercase;
-  white-space: nowrap;
-  translate: -50% 0;
-}
-
-.portal .city-name { position: absolute; top: 24%; left: 50%; translate: -50% 0; text-shadow: none; }
-.portal .city-name::before,
-.portal .city-name::after { content: none; }
-.city-name img { width: calc(170 * var(--w)); max-width: none; image-rendering: pixelated; }
-@media (max-width: 356px) { .city-name img { width: 255px; } }
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .city-name { clip-path: inset(0 0 100% 0); }
-  .portal-track[data-beat="in"] .city-name { clip-path: inset(0); transition: clip-path 620ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-}
-
-/* Its own page inside the page: ink, Anton, and no windows. One row: what it is, and its two games. */
-.studio {
-  --k: max(2px, var(--w) - 1px);
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 40px 32px;
-  margin-top: -22svh;
-  background: #0d0d0d;
-  padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) 32px;
-}
-
-.studio-lead { font: 400 clamp(26px, 2.5vw, 54px) / 1.1 var(--anton); text-transform: uppercase; text-wrap: balance; }
-.studio-lead + .slab { margin-top: 22px; }
-
-.slab {
-  display: inline-block;
-  padding: 10px 14px 11px;
-  background: #f2eadb;
+.studio-go {
+  padding: calc(4 * var(--w)) calc(7 * var(--w)) calc(5 * var(--w));
+  background: #d7ff3a;
+  box-shadow: calc(2 * var(--w)) calc(2 * var(--w)) 0 #0d0d0d;
   color: #0d0d0d;
-  font: 400 19px / 1 var(--anton);
+  font: 400 calc(11 * var(--w)) / 1 var(--anton);
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.slab:hover { background: var(--blood); color: #fff; }
-.slab-acid { padding: 13px 18px 14px; background: var(--acid); font-size: 24px; }
+.studio-go:hover { background: #fff; }
+
+.studio-game { display: grid; width: min(36vw, calc(170 * var(--w))); gap: calc(5 * var(--w)); color: inherit; text-decoration: none; }
+.studio-screen { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 calc(2 * var(--w)) #0d0d0d, calc(4 * var(--w)) calc(4 * var(--w)) 0 calc(1 * var(--w)) #0d0d0d; }
+.studio-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.studio-screen::after { position: absolute; inset: 0; background: rgb(13 13 13 / 0.45); content: ""; }
+.studio-screen img { --k: max(2px, var(--w) - 1px); position: absolute; z-index: 1; top: 50%; left: 50%; width: calc(169 * var(--k)); max-width: none; height: auto; translate: -50% -50%; }
+@media (max-width: 374px) { .studio-screen img { --k: 1.5px; } }
+.studio-game:hover .studio-screen { box-shadow: 0 0 0 calc(2 * var(--w)) #d7ff3a, calc(4 * var(--w)) calc(4 * var(--w)) 0 calc(1 * var(--w)) #0d0d0d; }
 
 @media (max-width: 989px) {
-  .studio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .studio-what { grid-column: 1 / -1; }
+  .studio { display: grid; justify-content: stretch; gap: calc(14 * var(--w)); }
+  .studio-game { width: 100%; max-width: 480px; }
 }
-
-@media (max-width: 599px) { .studio { grid-template-columns: minmax(0, 1fr); margin-top: -26svh; } }
-
-.game-screen {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  box-shadow: calc(2 * var(--w)) calc(2 * var(--w)) 0 var(--blood);
-}
-
-.game-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.game-jere .game-screen::after { position: absolute; inset: 0; background: rgb(13 13 13 / 0.45); content: ""; }
-
-.game-logo {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: calc(169 * var(--k));
-  max-width: none;
-  height: auto;
-  image-rendering: pixelated;
-  translate: -50% -50%;
-}
-
-@media (max-width: 374px) { .game-logo { width: calc(169 * 1.5px); } }
-
-.game-screen:hover::before { position: absolute; z-index: 2; inset: 0; border: calc(2 * var(--w)) solid var(--acid); content: ""; }
-
-.game-foot { display: grid; gap: 8px; margin-top: 20px; }
-/* The buttons of both games on the same line, however long the text is. */
-@media (min-width: 600px) { .game { display: grid; grid-template-rows: auto 1fr; align-self: stretch; } .game-foot { grid-template-rows: auto 1fr auto; } .game-jere .game-foot { grid-template-rows: auto auto 1fr auto; } }
-.game-foot h3 { font: 400 clamp(22px, 1.8vw, 36px) / 1.05 var(--anton); text-transform: uppercase; -webkit-font-smoothing: antialiased; }
-.game-foot p { font-size: 1rem; line-height: 1.5; color: #d8cfc0; }
-/* Who he is, before any number of the game. */
-.game-foot .game-who { color: var(--acid); font: 400 clamp(19px, 1.45vw, 30px) / 1.15 var(--anton); text-transform: uppercase; text-wrap: balance; -webkit-font-smoothing: antialiased; }
-.game-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-
-/* The way back: the smoke of the city, upside down, over the sky of the street. */
-.portal-end {
-  position: relative;
-  z-index: 2;
-  display: block;
-  margin-bottom: calc(-166 * var(--w));
-  pointer-events: none;
-  height: calc(166 * var(--w));
-  margin-top: -1px;
-  background: url("/media/adscadia/city-8.webp") 50% calc(-94 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
-  image-rendering: pixelated;
-  scale: 1 -1;
-}
-
-:root[data-world="adscadia"] { --edge: #0d0d0d; }
-/* The loose tape does not cross the figures of the studio. */
-:root[data-world="adscadia"] .vhs::before { visibility: hidden; }
-
-:root[data-world="adscadia"] .site-header {
-  --ink: #f2eadb;
-  --muted: #b3a99a;
-  --accent: #d7ff3a;
-  background: #0d0d0d;
-  border-bottom-color: #c71041;
-}
-
-:root[data-world="adscadia"] .nav-contact { background: #d7ff3a; color: #0d0d0d; }
 
 /* ------------------------------------------------------------ the street at night */
 /* --street is a pixel of the street, and of the title over it. The drawing has 135 rows: the section is as tall as it is. */
@@ -825,7 +501,7 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(4 * var(--w)); font-size: calc(20 * var(--street)); }
 .night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(5 * var(--w)); margin: calc(7 * var(--w)) var(--w) 0; }
 
-/* In the middle of the hole that the portal leaves: at the side, its red edge would cover the title. */
+/* In the middle, where the smoke that hangs from the strip leaves room. */
 @media (min-width: 700px) {
   .night-text { display: grid; justify-items: center; justify-self: center; margin-inline: 0; text-align: center; }
   .night-text .cc { text-wrap: balance; }

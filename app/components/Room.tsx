@@ -5,18 +5,14 @@ import data from "../data/stage.json";
 import type { Deck } from "../lib/deck";
 import type { HomeCopy } from "../lib/homeCopy";
 import type { Cast, Hero, Scene } from "../lib/stage";
-import type { WorldId } from "../lib/world";
-import { channel } from "../lib/channel";
 
 const IDS = data.order as Hero[];
 /** The look of a television with a tube over the first screen. To take it off, write false here: nothing else depends on it. */
 const CRT = true;
-/** In the order of their columns on places.webp. */
-const WORLDS: WorldId[] = ["dome", "castle", "nova", "western", "field", "pagoda", "forest"];
 
 /**
  * The first thing people see: a character in the middle of one of Kevin's worlds. At the bottom there is a console, and each
- * character is a cartridge on the table around it. Everything can be changed: who is on, what they do, and where.
+ * character is a cartridge on the table around it. Two things to touch: who is on and what they do. Each one brings its world.
  * Without scripts there is a still picture and a plain shelf.
  */
 export function Room({ deck, children }: { deck: HomeCopy["deck"]; children: ReactNode }) {
@@ -26,7 +22,6 @@ export function Room({ deck, children }: { deck: HomeCopy["deck"]; children: Rea
   const stage = useRef<{ scene: Scene; deck: Deck; pick: (id: Hero) => void } | null>(null);
   const [cast, setCast] = useState<Cast>(null);
   const [name, setName] = useState<Hero>("gunner");
-  const [world, setWorld] = useState<WorldId>("dome");
 
   useEffect(() => {
     const host = section.current!;
@@ -38,11 +33,7 @@ export function Room({ deck, children }: { deck: HomeCopy["deck"]; children: Rea
     void Promise.all([import("../lib/stage"), import("../lib/deck")])
       .then(async ([{ Scene: Picture }, { Deck: Table }]) => {
         let byHand = false;
-        const tuned = (id: WorldId) => {
-          setWorld(id);
-          channel.set(id);
-        };
-        const scene: Scene = new Picture(view, setCast, tuned, () => carts.step(1), still);
+        const scene: Scene = new Picture(view, setCast, () => carts.step(1), still);
         const carts: Deck = new Table(
           desk,
           (id) => {
@@ -89,7 +80,6 @@ export function Room({ deck, children }: { deck: HomeCopy["deck"]; children: Rea
         const onMouse = (event: PointerEvent) => {
           if (event.pointerType !== "mouse") return;
           scene.lean = carts.lean = event.clientX / window.innerWidth - 0.5;
-          host.style.setProperty("--lean", String(Math.round(scene.lean * 4)));
         };
         const onMove = (event: PointerEvent) => {
           if (grip) {
@@ -205,18 +195,6 @@ export function Room({ deck, children }: { deck: HomeCopy["deck"]; children: Rea
           ))}
         </ul>
       </div>
-
-      {/* Where it is: a small model of each world, in three layers. */}
-      <ul className="places" aria-label={deck.places}>
-        {WORLDS.map((id, i) => (
-          <li key={id}>
-            <button type="button" aria-pressed={id === world} onClick={() => void stage.current?.scene.travel(id)}>
-              <i style={{ "--x": i } as CSSProperties}><b /><b /><b /></i>
-              <span><small aria-hidden="true">{deck.world} </small>{deck.worlds[id as keyof typeof deck.worlds]}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
 
       {/* The table for the keyboard and for screen readers, and the whole shelf where there are no scripts. */}
       <ul className="shelf" aria-label={deck.title}>

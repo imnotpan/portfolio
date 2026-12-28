@@ -16,7 +16,7 @@ export const LOOPS = new Set(["idle", "run", "walk"]);
 /** When they run the world goes by: pixels per second. */
 export const PACE: Record<string, number> = { run: 96, walk: 34, dash: 170, charge: 130 };
 
-/** Where each one feels at home, until somebody chooses another place. */
+/** Where each one feels at home: its world comes with it. */
 export const HOME: Record<Hero, WorldId> = {
   gunner: "dome", shaman: "forest", paladin: "field", wolf: "pagoda", lizard: "nova", engineer: "western", boss: "castle", cowboy: "western", orc: "field", fox: "dome",
   knight: "castle", judge: "nova", beaver: "forest", goblin: "castle", hood: "pagoda", bull: "western", princess: "nova", bouncer: "dome", rat: "dome",
@@ -48,9 +48,8 @@ export class Scene {
   lean = 0;
   /** Pixels of the drawing per pixel of the window. */
   zoom = 6;
-  /** The world that is on, and the one somebody has chosen, if any. */
+  /** The world that is on. */
   world: World | null = null;
-  chosen: WorldId | null = null;
   /** How high the ground is from the bottom, in pixels of the window. */
   rise = 200;
   /** Middle of the character, from the left. */
@@ -81,7 +80,6 @@ export class Scene {
   constructor(
     private canvas: HTMLCanvasElement,
     private tell: (cast: Cast) => void,
-    private tuned: (world: WorldId) => void,
     private done: () => void,
     readonly still = false,
   ) {
@@ -103,10 +101,10 @@ export class Scene {
     return Math.round((this.size[1] - this.rise) / this.zoom);
   }
 
-  /** A cartridge has gone in: its character appears, in the world that has been chosen or in its own. */
+  /** A cartridge has gone in: its character appears, in its own world. */
   async show(id: Hero, byHand: boolean) {
     const mine = ++this.ticket;
-    const [sheet, world] = await Promise.all([loadImage(sheetOf(id)), World.load(this.chosen ?? HOME[id])]);
+    const [sheet, world] = await Promise.all([loadImage(sheetOf(id)), World.load(HOME[id])]);
     if (mine !== this.ticket) return;
     const anims = Object.keys(MOVES[id].anims);
     this.change(world, () => {
@@ -128,12 +126,6 @@ export class Scene {
     this.tell(null);
   }
 
-  async travel(id: WorldId) {
-    this.chosen = id;
-    const world = await World.load(id);
-    if (this.chosen === id) this.change(world);
-  }
-
   /** One world goes up over the other, layer by layer, like the scenery of a theatre. Whoever is there stays. */
   private change(world: World, meanwhile = () => {}) {
     const { world: was, past } = this;
@@ -147,7 +139,6 @@ export class Scene {
     if (was?.id === world.id) return;
     world.held = true;
     this.world = world;
-    this.tuned(world.id);
     this.going = was && !this.still ? 0 : 1;
   }
 

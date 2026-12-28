@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { focusFit, pixelFit } from "../lib/tiles";
+import { Horizon } from "./Horizon";
 
 export type LightboxItem = {
   id: string;
@@ -223,12 +224,15 @@ export function GalleryShell({ items, filters, labels, children }: GalleryShellP
 
   return (
     <>
-      <div className="kinds" role="toolbar" aria-label={labels.filter}>
-        {filters.map((option) => (
-          <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => chooseFilter(option.id)}>
-            {option.label}
-          </button>
-        ))}
+      <div className="kinds-strip">
+        <Horizon />
+        <div className="kinds" role="toolbar" aria-label={labels.filter}>
+          {filters.map((option) => (
+            <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => chooseFilter(option.id)}>
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
       <div
         ref={grid}

@@ -93,6 +93,14 @@ export class World {
     if (sky) ctx.restore();
   }
 
+  /** For a place without ground and nobody in it: which strips of the back, and the row where each one starts. */
+  view(ctx: CanvasRenderingContext2D, w: number, h: number, rows: { strip: number; y: number; x?: number }[]) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = this.plan.sky;
+    ctx.fillRect(0, 0, w, h);
+    for (const { strip, y, x } of rows) this.strip(ctx, { ...this.plan.back[strip], y, x, m: 0, lean: undefined }, w, h, 0);
+  }
+
   /** What passes between the character and the eye. */
   before(ctx: CanvasRenderingContext2D, w: number, h: number, over: number, climb?: Climb) {
     const { front, back } = this.plan;

@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { getService } from "../data/services";
 import { artworks, categories, getCaseStudy } from "../data/work";
 import { copy } from "../lib/copy";
 import { focusFit, pixelFit } from "../lib/tiles";
@@ -7,10 +5,10 @@ import { getMedia } from "../lib/media";
 import { absoluteUrl, artistName, contactEmail, localePath, mailto, personJsonLd, steamHayakuUrl, steamRockBottomUrl, type Locale } from "../lib/site";
 import { homeCopy } from "../lib/homeCopy";
 import { videoJsonLd } from "../lib/schema";
-import { Backdrop } from "./Backdrop";
 import { BigText } from "./BigText";
 import { Footer } from "./Footer";
 import { GalleryShell, type LightboxItem } from "./GalleryShell";
+import { Horizon } from "./Horizon";
 import { JsonLd } from "./JsonLd";
 import { Night } from "./Night";
 import { PixelArt } from "./PixelArt";
@@ -99,8 +97,6 @@ export function HomePage({ locale }: { locale: Locale }) {
     };
   });
 
-  const gamesService = getService("game-pixel-art")!;
-  const videosService = getService("pixel-art-music-videos")!;
   const films = filmSlugs.map((slug) => getCaseStudy(slug)).filter((study) => study?.youtubeId);
 
   return (
@@ -139,13 +135,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         }}
       />
 
-      {/* The world that is on at the top is also behind the wall of pictures and around the portal. */}
-      <Backdrop under=".bump:last-child, .archive, .portal-track" />
       <main id="main">
         {/* A character as big as the window, in a world that can be changed, and a cartridge for each of the others. */}
-        <div className="show">
-        {/* The first screen stays in place while the works go by: only its beginning is a place to go to. */}
-        <i className="show-top" id="characters" />
+        <i className="page-top" id="characters" />
         <Room deck={h.deck}>
           <h1 id="intro-title"><BigText>{h.hero.title}</BigText></h1>
           <p className="cc"><span className="room-me">{h.hero.who} </span><span className="room-lead">{h.hero.lead}</span><span className="room-now"> {steam}</span></p>
@@ -165,14 +157,14 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </Room>
 
-        <SelectedWork locale={locale} />
-        </div>
-
-        <section className="archive" id="archive" aria-labelledby="archive-title">
+        {/* All the work in one place: three pieces side by side and, under them, the drawings. */}
+        <section className="archive" id="work" aria-labelledby="work-title">
           <header className="archive-head">
-            <h2 id="archive-title"><BigText>{h.gallery.title}</BigText></h2>
+            <Horizon moon />
+            <h2 id="work-title"><BigText>{h.work.title}</BigText></h2>
             <p className="cc archive-now">{steam}</p>
           </header>
+          <SelectedWork locale={locale} />
           <GalleryShell
             items={lightboxItems}
             filters={galleryCategories.map((category) => ({ id: category.id, label: category.label[locale] }))}
@@ -230,10 +222,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               );
             })}
           </GalleryShell>
-          <p className="work-links">
-            <Link className="key key-small" href={localePath(locale, `/${gamesService.slug}`)}>{gamesService.name[locale]}</Link>
-            <Link className="key key-small" href={localePath(locale, `/${videosService.slug}`)}>{videosService.name[locale]}</Link>
-          </p>
         </section>
 
         <StudioAdscadia locale={locale} />
