@@ -451,9 +451,9 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
   gap: calc(16 * var(--w));
   padding: calc(30 * var(--w)) var(--side);
   border-block: calc(2 * var(--w)) solid #0d0d0d;
-  /* The smoke, 222 rows down the picture, lies on the edge: under it, a clean cut and the night. The same smoke hangs
-     from the other edge, only its low part and out of step, so that one is not the mirror of the other. */
-  background: url("/media/adscadia/smoke.webp") calc(-150 * var(--w)) 0 / calc(379 * var(--w)) auto repeat-x, #c4003e url("/media/adscadia/city.webp") 50% calc(100% + 104 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
+  /* The clouds of the picture lie on the lower edge, 230 rows down it. The same ones, turned round, hang from the other,
+     with two rows of ink under their red line: below it has dark buildings behind, and on the red sky it was lost. */
+  background: url("/media/adscadia/clouds.webp") 50% 0 / calc(608 * var(--w)) auto repeat-x, #c4003e url("/media/adscadia/city.webp") 50% calc(100% + 104 * var(--w)) / calc(608 * var(--w)) auto repeat-x;
   color: #f2eadb;
   image-rendering: pixelated;
 }
@@ -502,7 +502,7 @@ p.cc { width: fit-content; padding: calc(3 * var(--w)) calc(5 * var(--w)) calc(4
 .night h2 { width: max-content; max-width: calc(100vw - 2 * var(--side)); margin-bottom: calc(4 * var(--w)); font-size: calc(20 * var(--street)); }
 .night-keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(5 * var(--w)) calc(5 * var(--w)); margin: calc(7 * var(--w)) var(--w) 0; }
 
-/* In the middle, where the smoke that hangs from the strip leaves room. */
+/* In the middle of the street. */
 @media (min-width: 700px) {
   .night-text { display: grid; justify-items: center; justify-self: center; margin-inline: 0; text-align: center; }
   .night-text .cc { text-wrap: balance; }

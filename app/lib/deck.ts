@@ -73,7 +73,7 @@ export class Deck {
   }
 
   async load() {
-    const [carts, figures, console, planks] = await Promise.all(["carts", "figures", "console", "planks"].map((name) => loadImage(`/media/stage/${name}.webp`)));
+    const [carts, figures, console, planks] = await Promise.all(["carts", "figures", "console", "planks"].map((name) => loadImage(`/media/stage/${name}.webp?v=2`)));
     this.art = { carts, figures, console, planks };
   }
 
